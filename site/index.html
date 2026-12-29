@@ -832,26 +832,6 @@ const VIEWS={
 /* ---------- owner: export a standalone copy for easylife.tj ---------- */
 const SITE_URL=(()=>{try{return /claude/i.test(location.host)||location.protocol==='blob:'?'https://claude.ai/artifact/HGRQK4JJaCaisdNmRZ25Yi':location.origin+location.pathname}catch(e){return 'https://claude.ai/artifact/HGRQK4JJaCaisdNmRZ25Yi'}})();
 function loadJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=()=>no(new Error('JSZip'));document.head.appendChild(s)})}
-async function exportSite(msg){
- const say2=x=>{if(msg)msg.textContent=x};
- let dl=null;try{dl=await claude.use('downloads')}catch(e){}
- if(!dl){say2('Боргирии файл дар ин ҷо дастнорас аст. Сайтро дар браузер (Chrome) кушоед ва аз нав пахш кунед.');return}
- say2('Омодасозӣ…');const JSZip=await loadJSZip(),z=new JSZip(),done={};let n=0;
- const grab=async(url,name)=>{if(done[url])return done[url];const r=await fetch(url);if(!r.ok)throw new Error(url);z.file(name,await r.blob(),{binary:true});done[url]=name;return name};
- const map=async u=>{if(/^\/_blob\//.test(u)){const id=u.split('/').pop();return grab(u,'img/u_'+id+'.jpg')}if(/^img\//.test(u))return grab(u,u);return u};
- const prods=[];
- for(const p of P){const im=[];for(const u of p.im){try{im.push(await map(u))}catch(e){}}n++;if(n%10===0)say2(`Суратҳо: ${n} / ${P.length} мол…`);
-  prods.push({id:p.id,c:p.c,n:p.n,p:p.p,u:p.u,b:p.b,h:p.h,o:p.o,st:p.st,x:p.x,w:p.w,v:p.v,d:p.d,dt:p.dt,im,i:im[0]||''})}
- z.file('products.json',JSON.stringify(prods));
- const rv=[];for(const r of RV){const c={...r};if(c.im){try{c.im=await map(c.im)}catch(e){delete c.im}}rv.push(c)}
- z.file('reviews.json',JSON.stringify(rv));const hero=HERO?{...HERO}:HERO;if(hero&&hero.img){try{hero.img=await map(hero.img)}catch(e){delete hero.img}}z.file('cfg.json',JSON.stringify({rate:RATE,bn:BN,deal:DEAL,hero}));
- for(const f of['index.html','logo.png','logo_dark.png','logo_light.png','pay_alif.png','pay_dc.png','thumb.png']){try{await grab(f,f)}catch(e){}}
- say2('ZIP сохта мешавад…');
- const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>say2('ZIP: '+Math.round(m.percent)+'%'));
- try{await dl.save({filename:'easylife-site.zip',data:blob});say2(`✓ Тайёр: easylife-site.zip (${(blob.size/1048576).toFixed(1)} MB). Онро ба Netlify гузоред.`)}
- catch(e){const c=e&&e.code;say2(c==='declined'?'Бекор шуд.':c==='host_unavailable'?'Барномаи Claude дар Android файл захира карда наметавонад. Сайтро дар Chrome кушоед: claude.ai/artifact/HGRQK4JJaCaisdNmRZ25Yi':'Хато: '+(e&&e.message||c||''))}
-}
-
 /* ---------- policy pages: delivery, payment, warranty, returns, shop ---------- */
 Object.assign(TX.tg,{pDelH:'🚚 Расонидан',pDel:['Дар дохили Душанбе расонидан <b>ройгон</b> аст.','Ҳар рӯз аз 8:00 то 18:00 мерасонем.','Рӯз ва вақтро ҳангоми фармоиш интихоб мекунед (имрӯз, фардо ё вақти дигар) — менеҷер занг зада тасдиқ мекунад.','Ҳангоми гирифтан молро дар назди курйер санҷед: бастабандӣ, маҷмӯъ ва кор кардани мол.','Худатон гирифтан ҳам мумкин: бозори «Корвон», таҳхона, даромадгоҳи 3, қатори 6, мағозаҳои 12А ва 12Б.','Ба шаҳру ноҳияҳои дигар — шартҳоро дар WhatsApp пурсед.'],
  pPayH:'💳 Пардохт',pPay:['Пардохт <b>ҳангоми гирифтани мол</b> — пешпардохт лозим нест.','Бо нақд, Alif ё DC пардохт кардан мумкин.','Ҳангоми харид ба шумо варақаи кафолат дода мешавад.'],
@@ -1186,7 +1166,7 @@ VIEWS.prices=function(){
  const done=P.filter(p=>p.p>0).length;
  return `<section class="sec w pl"><div class="suh"><h1>📋 Нарх ва сурат</h1><a class="btn ghost" href="#setup" data-a="suone">Як-як</a></div>
  <p class="hint">Нархро нависед — худаш захира мешавад ✓. Барои сурат ба 📷 пахш кунед (то 20 сурат). Нархи холӣ = «Нархро пурсед».</p>
- <div class="plx"><button class="btn y" type="button" id="plX">📦 Сайт барои Netlify (ZIP)</button><div class="hint" id="plXm">Ҳамаи нархҳо, суратҳо ва шарҳҳо ба як файли ZIP ҷамъ мешаванд. Дар Chrome кушоед.</div></div><div class="sup"><span>Нарх дорад: ${done} / ${P.length}</span><div class="bar"><i style="width:${Math.round(done/P.length*100)}%"></i></div></div>
+ <div class="sup"><span>Нарх дорад: ${done} / ${P.length}</span><div class="bar"><i style="width:${Math.round(done/P.length*100)}%"></i></div></div>
  <div class="suf"><label>Нишон додан<select id="plF"><option value="">Ҳамаи молҳо</option><option value="np">Бе нарх</option><option value="ni">Бе сурат</option><option value="x">Дар прайси нав нест</option><option value="h">Пинҳоншуда</option></select></label>
  <label>Категория<select id="plC"><option value="">Ҳама</option>${cats().map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label></div>
  <input id="plQ" class="plq" type="search" placeholder="Ҷустуҷӯ аз рӯи ном…" value="${esc(PL.q)}">
@@ -1201,7 +1181,7 @@ async function plSave(id,patch,row){
  if(st){st.textContent='✗ захира нашуд, боз кӯшиш кунед';st.className='pls bad'}return false}
 function bindPrices(){
  if(!canEdit)return;
- if($('#plX'))$('#plX').onclick=async()=>{const b=$('#plX');b.disabled=true;try{await exportSite($('#plXm'))}catch(e){$('#plXm').textContent='Хато: '+(e&&e.message||'')}b.disabled=false};
+ 
  const f=$('#plF'),c=$('#plC'),q=$('#plQ');
  if(f){f.value=PL.f;f.onchange=()=>{PL.f=f.value;draw()}}if(c){c.value=PL.c;c.onchange=()=>{PL.c=c.value;draw()}}
  if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{PL.q=q.value.trim().toLowerCase();const pos=q.selectionStart;draw();const n=$('#plQ');if(n){n.focus();n.setSelectionRange(pos,pos)}},350)}}
