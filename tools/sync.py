@@ -8,7 +8,7 @@ usage:
 SRC holds the artifact's live index.html, products.json, cfg.json, reviews.json.
 BLOBS holds files named <id> (raw image bytes, or base64 text of them).
 """
-import base64, json, os, re, shutil, sys
+import base64, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
@@ -22,8 +22,20 @@ def load(src, name):
     p = os.path.join(src, name)
     if not os.path.exists(p):
         return None
-    with open(p, encoding='utf-8') as f:
-        return json.load(f)
+    txt = open(p, encoding='utf-8').read()
+    try:
+        return json.loads(txt)
+    except ValueError:
+        pass
+    # tolerate a wrapper around the JSON (e.g. a tool notice or tags)
+    for a, b in (('[', ']'), ('{', '}')):
+        i, j = txt.find(a), txt.rfind(b)
+        if i >= 0 and j > i:
+            try:
+                return json.loads(txt[i:j + 1])
+            except ValueError:
+                continue
+    raise SystemExit('cannot parse ' + name)
 
 
 def blob_ids(obj, out):
@@ -117,8 +129,10 @@ def apply(src, blobs=None):
     idx = os.path.join(src, 'index.html')
     if os.path.exists(idx):
         html = open(idx, encoding='utf-8').read()
-        if '<html' in html.lower() and 'Easy Life' in html:
-            shutil.copyfile(idx, os.path.join(SITE, 'index.html'))
+        i, j = html.find('<!DOCTYPE'), html.rfind('</html>')
+        if i >= 0 and j > i and 'Easy Life' in html:
+            with open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8') as f:
+                f.write(html[i:j + 7] + '\n')
         else:
             print('index.html looks wrong, kept the old one', file=sys.stderr)
     print('added %d images' % added)
