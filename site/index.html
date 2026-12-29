@@ -21,6 +21,7 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inhe
 .btn[aria-disabled=true],.btn:disabled{opacity:.45;pointer-events:none}
 .mute{color:var(--mute)}.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.qclr{margin-left:8px;border:1px solid #d33;background:#fff5f5;color:#b22;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}.qclr b{margin-left:4px}
 </style>
 </head>
 <body>
@@ -800,7 +801,7 @@ const VIEWS={
   <div class="chips one" id="chc">${[['',t('all'),VV.length]].concat(cs.map(c=>[c,cn(c),VV.filter(p=>p.c===c).length])).map(([v,l,n])=>`<button class="chip" data-a="cat" data-v="${esc(v)}" aria-pressed="${cat===v}">${esc(l)} <small>${n}</small></button>`).join('')}</div>
   <div class="chips one qch">${dealP()?`<button class="chip deal" data-a="brand" data-v="${brand==='#deal'?'':'#deal'}" aria-pressed="${brand==='#deal'}">${t('qDeal')} <small>${dealsOn().length}</small></button>`:''}${[['#sale',t('qSale'),pool.some(p=>disc(p)>0)],['#new',t('qNew'),pool.some(p=>p.b==='new')],['#hit',t('qHit'),pool.some(p=>p.h)],['#fav',t('qFav'),FAV.length>0]].filter(x=>x[2]).map(([v,l])=>`<button class="chip" data-a="brand" data-v="${brand===v?'':v}" aria-pressed="${brand===v}">${l}</button>`).join('')}${brand&&!brand.startsWith('#')?`<button class="chip" data-a="brand" data-v="" aria-pressed="true">${esc(brand)} ✕</button>`:''}</div>
   <div class="ctb"><button class="flbtn" id="fltB" type="button">⚙ ${t('flt')}${flN()?`<b>${flN()}</b>`:''}</button><select id="sort" aria-label="${t('sort')}">${[['',t('so0')],['lo',t('so1')],['hi',t('so2')],['new',t('so3')]].map(([v,l])=>`<option value="${v}"${SORT===v?' selected':''}>${l}</option>`).join('')}</select><div class="vmt"><button type="button" data-vm="grid" aria-pressed="${VMODE!=='list'}" aria-label="${t('vGrid')}">▦</button><button type="button" data-vm="list" aria-pressed="${VMODE==='list'}" aria-label="${t('vList')}">☰</button></div></div>
-  ${flPills()}<div class="ccount">${t('found')(R.length)}</div>
+  ${flPills()}<div class="ccount">${t('found')(R.length)}${($('#q').value||'').trim()?` <button type="button" class="qclr" data-a="qclr" aria-label="${L==='ru'?'Сбросить поиск':'Тоза кардани ҷустуҷӯ'}">🔍 «${esc($('#q').value.trim())}» <b>✕</b></button>`:''}</div>
   <div id="adm"></div>
   ${R.length?(VMODE==='list'?grid(R.slice(0,shown)).replace('<div class="grid">','<div class="grid list">'):grid(R.slice(0,shown))):`<div class="void"><h2>${t('none')}</h2><button class="btn" data-a="all">${t('reset')}</button></div>`}
   ${R.length>shown?`<div style="text-align:center;margin-top:24px"><button class="btn q" data-a="loadmore">${t('more')}</button></div>`:''}
@@ -1272,7 +1273,8 @@ document.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){e.preventDefault();const id=go.dataset.go;const f=()=>{const el=document.getElementById(id);if(el){el.hidden=false;const hd=document.querySelector('header'),off=(hd?hd.getBoundingClientRect().bottom:0)+12;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});setTimeout(()=>{const y=el.getBoundingClientRect().top+scrollY-((hd?hd.getBoundingClientRect().bottom:0)+12);if(Math.abs(y-scrollY)>40)scrollTo({top:y})},900)}};if(route()!=='home'){location.hash='';setTimeout(f,80)}else f();return}
  const ed=e.target.closest('[data-e]');if(ed){e.preventDefault();openEdit(ed.dataset.e);return}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
- if(a==='add'){cart[v]=Math.min(20,(cart[v]||0)+1);save();say(t('inc'));draw();return}
+ if(a==='qclr'){$('#q').value='';shown=24;draw();return}
+  if(a==='add'){cart[v]=Math.min(20,(cart[v]||0)+1);save();say(t('inc'));draw();return}
  if(a==='fav'){FAV=FAV.includes(v)?FAV.filter(x=>x!==v):[...FAV,v];saveFav();b.setAttribute('aria-pressed',FAV.includes(v));counts();if(route()==='fav')draw();return}
  if(a==='cmp'){toggleCmp(v);counts();document.querySelectorAll(`[data-a="cmp"]`).forEach(x=>x.setAttribute('aria-pressed',CMP.includes(x.dataset.v)));return}
  if(a==='plus'){cart[v]=Math.min(20,(cart[v]||0)+1);save();draw();return}
