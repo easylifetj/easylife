@@ -520,7 +520,7 @@ const sm=u=>String(u).startsWith('img/')?'sm':'';
 function norm(o,id){return{id,d:String(o.d||'').slice(0,4000),dt:String(o.dt||'').slice(0,4000),o:Number(o.o)||0,c:String(o.c||''),n:String(o.n||''),p:Number(o.p)||0,u:o.u==='c'?'c':'$',b:o.b==='new'?'new':'',h:!!o.h,st:['in','ord','hide'].includes(o.st)?o.st:'',x:!!o.x,w:[3,6,12,18,24,36].includes(+o.w)?+o.w:0,v:String(o.v||'').slice(0,300),im:(Array.isArray(o.im)?o.im:(o.i?[o.i]:[])).filter(okUrl).slice(0,MAXPH)}}
 function build(){
  const seen={};P=[];
- BASE.forEach(b=>{seen[b.id]=1;const o=OV[b.id];if(o&&o.del)return;P.push(o?norm({...b,...o,d:o.d||b.d,dt:o.dt||b.dt,im:(o.im&&o.im.length)?o.im:(b.i?[b.i]:[])},b.id):norm(b,b.id))});
+ BASE.forEach(b=>{seen[b.id]=1;const o=OV[b.id];if(o&&o.del)return;P.push(o?norm({...b,...o,d:o.d||b.d,dt:o.dt||b.dt,im:(o.im&&o.im.length)?o.im:((b.im&&b.im.length)?b.im:(b.i?[b.i]:[]))},b.id):norm(b,b.id))});
  Object.keys(OV).filter(id=>!seen[id]&&!OV[id].del).sort((a,b)=>(OV[a].t||0)-(OV[b].t||0)).forEach(id=>P.push(norm(OV[id],id)));
 }
 const cats=()=>{const s=[...new Set(BASE.map(p=>p.c))];P.forEach(p=>{if(p.c&&!s.includes(p.c))s.push(p.c)});return s};
