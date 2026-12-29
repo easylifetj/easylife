@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://easylifetj.netlify.app/sitemap.xml

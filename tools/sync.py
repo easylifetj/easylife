@@ -135,7 +135,168 @@ def apply(src, blobs=None):
                 f.write(html[i:j + 7] + '\n')
         else:
             print('index.html looks wrong, kept the old one', file=sys.stderr)
+    try:
+        gen_seo(load(SITE, 'products.json') or [], load(SITE, 'cfg.json') or {})
+    except Exception as e:
+        print('seo failed: %r' % e, file=sys.stderr)
     print('added %d images' % added)
+
+
+# ---------- SEO / link previews (generated on every apply) ----------
+PUB = 'https://easylifetj.netlify.app/'   # public address of site/
+SHOP = 'Easy Life'
+ADDR_RU = 'Душанбе, рынок «Корвон», подвал, вход 3, ряд 6, магазины 12А/12Б'
+PHONE = '+992 91 856 56 76'
+
+
+def h(x):
+    return (str(x or '').replace('&', '&amp;').replace('<', '&lt;')
+            .replace('>', '&gt;').replace('"', '&quot;'))
+
+
+def slug(i):
+    return 'p-' + str(i).replace('_', '-')
+
+
+def price_txt(p):
+    if not (p.get('p') or 0) > 0:
+        return 'Цена по запросу'
+    v = p['p']
+    v = int(v) if float(v).is_integer() else v
+    return ('$%s' % v) if p.get('u') == '$' else ('%s сомони' % format(v, ',').replace(',', ' '))
+
+
+def spec_html(txt):
+    out = []
+    for i, ln in enumerate(str(txt or '').split('\n')):
+        ln = ln.strip()
+        if not ln:
+            continue
+        if ln.startswith('# '):
+            out.append('<h3>%s</h3>' % h(ln[2:]))
+        elif i == 0:
+            out.append('<p>%s</p>' % h(ln))
+        elif ': ' in ln and ln.index(': ') < 40:
+            k, v = ln.split(': ', 1)
+            out.append('<div class="r"><b>%s</b><span>%s</span></div>' % (h(k), h(v)))
+        else:
+            out.append('<div class="r">✓ %s</div>' % h(ln))
+    return '\n'.join(out)
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Easy Life">
+<meta property="og:title" content="{ogt}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+{ogimg}<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
+<script>if(!/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|vkshare|preview|lighthouse/i.test(navigator.userAgent))location.replace('/#{slug}')</script>
+<style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1b1d1b}}.w{{max-width:760px;margin:auto;padding:16px}}img{{max-width:100%;height:auto;border-radius:12px}}.pr{{font-size:26px;font-weight:800;color:#1d7a32}}.r{{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid #eee}}.r b{{min-width:40%;font-weight:600}}.btn{{display:inline-block;margin:12px 8px 0 0;padding:12px 20px;border-radius:12px;background:#1d7a32;color:#fff;text-decoration:none;font-weight:600}}.wa{{background:#1b9a4e}}</style>
+</head><body><div class="w">
+<p><a href="/">Easy Life — магазин бытовой техники в Душанбе</a></p>
+<h1>{name}</h1>
+{img}
+<p class="pr">{price}</p>
+<p><a class="btn" href="/#{slug}">Купить в магазине</a><a class="btn wa" href="https://wa.me/992918565676?text={wa}">Заказать в WhatsApp</a></p>
+{spec}
+<h2>Тавсиф</h2>
+{spect}
+<p>{addr} · {phone} · Бесплатная доставка по Душанбе · Оплата: наличные, Alif, DC</p>
+</div></body></html>
+"""
+
+
+def gen_seo(prods, cfg):
+    import urllib.parse
+    pdir = os.path.join(SITE, 'p')
+    if os.path.isdir(pdir):
+        for name in os.listdir(pdir):
+            sub = os.path.join(pdir, name)
+            if os.path.isdir(sub):
+                for f in os.listdir(sub):
+                    os.remove(os.path.join(sub, f))
+                os.rmdir(sub)
+    os.makedirs(pdir, exist_ok=True)
+    urls = [PUB]
+    crm = []
+    for p in prods:
+        if p.get('st') == 'hide' or not p.get('n'):
+            continue
+        sl = slug(p['id'])
+        url = PUB + 'p/' + sl + '/'
+        urls.append(url)
+        first = (str(p.get('d') or '').split('\n') or [''])[0]
+        price = price_txt(p)
+        short = first if len(first) <= 150 else first[:150].rsplit(' ', 1)[0].rstrip(',.;:—- ') + '…'
+        desc = (short + (' · ' if short else '') + price)[:220]
+        img = p.get('i') or (p.get('im') or [''])[0]
+        imgabs = (PUB + img) if img and not img.startswith('http') else img
+        offer = {'@type': 'Offer', 'url': url,
+                 'availability': 'https://schema.org/' + ('PreOrder' if p.get('st') == 'ord' else 'InStock'),
+                 'seller': {'@type': 'Organization', 'name': SHOP}}
+        if (p.get('p') or 0) > 0:
+            offer['price'] = p['p']
+            offer['priceCurrency'] = 'USD' if p.get('u') == '$' else 'TJS'
+        brand = p['n'].split(' ')
+        ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['n'],
+              'description': first, 'sku': p['id'], 'offers': offer}
+        if imgabs:
+            ld['image'] = [imgabs]
+        html = PAGE.format(
+            title=h(p['n'] + ' — ' + price + ' | Easy Life Душанбе'),
+            desc=h(desc), url=url, ogt=h(p['n'] + ' — ' + price),
+            ogimg=('<meta property="og:image" content="%s">\n' % h(imgabs)) if imgabs else '',
+            ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'),
+            slug=sl, name=h(p['n']),
+            img=('<img src="/%s" alt="%s">' % (h(img), h(p['n']))) if img and not img.startswith('http') else '',
+            price=h(price),
+            wa=urllib.parse.quote('Здравствуйте! Хочу заказать: ' + p['n'] + '\n' + url),
+            spec=spec_html(p.get('d')), spect=spec_html(p.get('dt')),
+            addr=h(ADDR_RU), phone=h(PHONE))
+        os.makedirs(os.path.join(pdir, sl), exist_ok=True)
+        with open(os.path.join(pdir, sl, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(html)
+        if (p.get('p') or 0) > 0:
+            crm.append({'id': p['id'], 'n': p['n'], 'p': p['p'], 'o': p.get('o') or 0,
+                        'u': p.get('u'), 'st': p.get('st'), 'w': p.get('w') or 0, 'url': url})
+    with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in urls:
+            f.write('<url><loc>%s</loc></url>\n' % h(u))
+        f.write('</urlset>\n')
+    with open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write('User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % PUB)
+    with open(os.path.join(SITE, 'crm.json'), 'w', encoding='utf-8') as f:
+        json.dump({'easylife': 1, 'products': crm}, f, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8') as f:
+        f.write('<!DOCTYPE html><meta charset="utf-8"><title>Easy Life</title>'
+                '<script>var m=location.pathname.match(/\\/p\\/(p-[\\w-]+)/);'
+                'location.replace(m?"/#"+m[1]:"/")</script><a href="/">Easy Life</a>\n')
+    # link preview + description on the main page
+    idx = os.path.join(SITE, 'index.html')
+    html = open(idx, encoding='utf-8').read()
+    if 'property="og:title"' not in html:
+        hero = (cfg or {}).get('hero', {}).get('img') if isinstance(cfg, dict) else ''
+        ogi = PUB + (hero if hero and not hero.startswith('http') else 'logo.png')
+        tags = ('<meta name="description" content="Easy Life — магазин оригинальной бытовой техники в Душанбе: '
+                'Braun, Tefal, Philips, Bosch, DeLonghi, Dyson, LG, Samsung, Dreame. Бесплатная доставка, гарантия до 36 месяцев.">\n'
+                '<link rel="canonical" href="%s">\n'
+                '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Easy Life">\n'
+                '<meta property="og:title" content="Easy Life — бытовая техника в Душанбе">\n'
+                '<meta property="og:description" content="Оригинальная техника, бесплатная доставка, гарантия до 36 месяцев.">\n'
+                '<meta property="og:url" content="%s">\n<meta property="og:image" content="%s">\n'
+                '<meta name="twitter:card" content="summary_large_image">\n') % (PUB, PUB, h(ogi))
+        html = html.replace('</title>', '</title>\n' + tags, 1)
+        with open(idx, 'w', encoding='utf-8') as f:
+            f.write(html)
+    print('seo: %d product pages' % (len(urls) - 1))
 
 
 if __name__ == '__main__':
