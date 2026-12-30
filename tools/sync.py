@@ -213,6 +213,43 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+def make_card(path, name, price, cat=''):
+    """1200x630 share picture for a product without a photo."""
+    from PIL import Image, ImageDraw, ImageFont
+    fd = os.path.join(ROOT, 'tools', 'fonts')
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, H - 90, W, H], fill=(101, 191, 0))
+    try:
+        logo = Image.open(os.path.join(SITE, 'logo.png')).convert('RGB')
+        logo.thumbnail((300, 120))
+        im.paste(logo, (60, 40))
+    except Exception:
+        pass
+    fb = ImageFont.truetype(os.path.join(fd, 'DejaVuSans-Bold.ttf'), 54)
+    fr = ImageFont.truetype(os.path.join(fd, 'DejaVuSans.ttf'), 34)
+    fp = ImageFont.truetype(os.path.join(fd, 'DejaVuSans-Bold.ttf'), 60)
+    words, lines, cur = name.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if d.textlength(t, font=fb) > W - 120 and cur:
+            lines.append(cur); cur = w
+        else:
+            cur = t
+    if cur:
+        lines.append(cur)
+    lines = lines[:3]
+    y = 250
+    if cat:
+        d.text((60, 192), cat, font=fr, fill=(100, 107, 102))
+    for ln in lines:
+        d.text((60, y), ln, font=fb, fill=(27, 29, 27)); y += 68
+    d.text((60, y + 20), price, font=fp, fill=(29, 122, 50))
+    d.text((60, H - 70), 'Easy Life · Душанбе · +992 91 856 56 76 · Доставка бесплатно', font=fr, fill=(20, 32, 10))
+    im.save(path, 'JPEG', quality=82)
+
+
 def gen_seo(prods, cfg):
     import urllib.parse
     pdir = os.path.join(SITE, 'p')
@@ -238,6 +275,14 @@ def gen_seo(prods, cfg):
         desc = (short + (' · ' if short else '') + price)[:220]
         img = p.get('i') or (p.get('im') or [''])[0]
         imgabs = (PUB + img) if img and not img.startswith('http') else img
+        if not imgabs:
+            try:
+                os.makedirs(os.path.join(pdir, sl), exist_ok=True)
+                make_card(os.path.join(pdir, sl, 'og.jpg'), p['n'], price, p.get('c', ''))
+                imgabs = url + 'og.jpg'
+            except Exception as e:
+                print('card failed %s: %r' % (p['id'], e), file=sys.stderr)
+                imgabs = PUB + 'logo.png'
         offer = {'@type': 'Offer', 'url': url,
                  'availability': 'https://schema.org/' + ('PreOrder' if p.get('st') == 'ord' else 'InStock'),
                  'seller': {'@type': 'Organization', 'name': SHOP}}
@@ -252,7 +297,7 @@ def gen_seo(prods, cfg):
         html = PAGE.format(
             title=h(p['n'] + ' — ' + price + ' | Easy Life Душанбе'),
             desc=h(desc), url=url, ogt=h(p['n'] + ' — ' + price),
-            ogimg=('<meta property="og:image" content="%s">\n' % h(imgabs)) if imgabs else '',
+            ogimg=('<meta property="og:image" content="%s">\n<meta property="og:image:alt" content="%s">\n' % (h(imgabs), h(p['n']))) if imgabs else '',
             ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'),
             slug=sl, name=h(p['n']),
             img=('<img src="/%s" alt="%s">' % (h(img), h(p['n']))) if img and not img.startswith('http') else '',
