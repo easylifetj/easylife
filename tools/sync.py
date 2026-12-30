@@ -143,7 +143,7 @@ def apply(src, blobs=None):
 
 
 # ---------- SEO / link previews (generated on every apply) ----------
-PUB = 'https://easylifetj.netlify.app/'   # public address of site/
+PUB = 'https://easylifetj.github.io/easylife/'   # public address of site/
 SHOP = 'Easy Life'
 ADDR_RU = 'Душанбе, рынок «Корвон», подвал, вход 3, ряд 6, магазины 12А/12Б'
 PHONE = '+992 91 856 56 76'
@@ -197,14 +197,14 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:url" content="{url}">
 {ogimg}<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
-<script>if(!/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|vkshare|preview|lighthouse/i.test(navigator.userAgent))location.replace('/#{slug}')</script>
+<script>if(!/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|vkshare|preview|lighthouse/i.test(navigator.userAgent))location.replace('../../#{slug}')</script>
 <style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1b1d1b}}.w{{max-width:760px;margin:auto;padding:16px}}img{{max-width:100%;height:auto;border-radius:12px}}.pr{{font-size:26px;font-weight:800;color:#1d7a32}}.r{{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid #eee}}.r b{{min-width:40%;font-weight:600}}.btn{{display:inline-block;margin:12px 8px 0 0;padding:12px 20px;border-radius:12px;background:#1d7a32;color:#fff;text-decoration:none;font-weight:600}}.wa{{background:#1b9a4e}}</style>
 </head><body><div class="w">
-<p><a href="/">Easy Life — магазин бытовой техники в Душанбе</a></p>
+<p><a href="../../">Easy Life — магазин бытовой техники в Душанбе</a></p>
 <h1>{name}</h1>
 {img}
 <p class="pr">{price}</p>
-<p><a class="btn" href="/#{slug}">Купить в магазине</a><a class="btn wa" href="https://wa.me/992918565676?text={wa}">Заказать в WhatsApp</a></p>
+<p><a class="btn" href="../../#{slug}">Купить в магазине</a><a class="btn wa" href="https://wa.me/992918565676?text={wa}">Заказать в WhatsApp</a></p>
 {spec}
 <h2>Тавсиф</h2>
 {spect}
@@ -324,7 +324,7 @@ def gen_seo(prods, cfg):
     with open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8') as f:
         f.write('<!DOCTYPE html><meta charset="utf-8"><title>Easy Life</title>'
                 '<script>var m=location.pathname.match(/\\/p\\/(p-[\\w-]+)/);'
-                'location.replace(m?"/#"+m[1]:"/")</script><a href="/">Easy Life</a>\n')
+                'location.replace(m?"%s#"+m[1]:"%s")</script><a href="%s">Easy Life</a>\n' % (PUB, PUB, PUB))
     # link preview + description on the main page
     idx = os.path.join(SITE, 'index.html')
     html = open(idx, encoding='utf-8').read()
