@@ -32,6 +32,7 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inhe
 .mute{color:var(--mute)}.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .qclr{margin-left:8px;border:1px solid #d33;background:#fff5f5;color:#b22;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}.qclr b{margin-left:4px}
+.es{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--tile)}.es h3{font-size:15px;margin:0;color:var(--ink)}.ef2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}.esave{position:sticky;bottom:0;background:var(--card);padding:10px 0 4px;margin-bottom:-4px;z-index:2}#eOff{color:var(--act);font-weight:600}
 </style>
 </head>
 <body>
@@ -271,12 +272,12 @@ html{overscroll-behavior-y:contain}
 .ef h2{font-size:22px;padding-right:44px}
 .ef label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .ef input,.ef select{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink)}
-.phs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.phs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .ph{position:relative;aspect-ratio:1;background:#fff;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:4px}
 .ph img{max-width:100%;max-height:100%}
 .ph .m{position:absolute;left:4px;bottom:4px;font-size:11px;background:var(--green);color:#fff;border-radius:6px;padding:0 5px}
-.ph .k{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:700;padding:0}
-.ph .f{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--green);color:#fff;padding:0;font-size:13px}
+.ph .k{position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:700;padding:0}
+.ph .f{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;border:0;background:var(--green);color:#fff;padding:0;font-size:13px}
 .ph.add{border-style:dashed;color:var(--gr2);font-weight:700;cursor:pointer;text-align:center;font-size:14px}
 .ebt{display:flex;gap:10px;flex-wrap:wrap}
 .ebt .go{flex:1;min-width:140px}
@@ -522,12 +523,13 @@ const vis=p=>edit||p.st!=='hide';
 const V=()=>P.filter(vis);
 const hashOf=id=>'p-'+String(id).replace(/_/g,'-');
 const idOfHash=h=>{const m=/^#?p-([\w-]+)$/.exec(h||'');if(!m)return null;const p=P.find(x=>hashOf(x.id)==='p-'+m[1]);return p?p.id:null};
-const docOf=p=>{const o={id:p.id,d:p.d,dt:p.dt,o:p.o,n:p.n,p:p.p,u:p.u,c:p.c,b:p.b,h:p.h,st:p.st,w:p.w||0,v:p.v||'',im:p.im,t:OV[p.id]?.t||Date.now()},bs=BASE.find(x=>x.id===p.id);if(bs)for(const k of['n','d','dt','c'])if(!o[k]||o[k]===(bs[k]||''))delete o[k];return o};
-const stHtml=p=>p.st==='in'?`<span class="stk in">● ${t('stin')}</span>`:p.st==='ord'?`<span class="stk ord">● ${t('stord')}</span>`:p.st==='hide'?`<span class="stk hd">Пинҳон</span>`:'';
+const docOf=p=>{const o={id:p.id,d:p.d,dt:p.dt,o:p.o,n:p.n,p:p.p,u:p.u,c:p.c,b:p.b,h:p.h,st:p.st,w:p.w||0,q:p.q==null?null:p.q,v:p.v||'',im:p.im,t:OV[p.id]?.t||Date.now()},bs=BASE.find(x=>x.id===p.id);if(bs)for(const k of['n','d','dt','c'])if(!o[k]||o[k]===(bs[k]||''))delete o[k];return o};
+const stHtml=p=>p.st!=='hide'&&p.q!=null?(p.q>0?`<span class="stk in">● ${L==='ru'?'В наличии: '+p.q+' шт.':'Дар анбор: '+p.q+' дона'}</span>`:`<span class="stk ord">● ${L==='ru'?'Нет в наличии — под заказ':'Тамом шуд — бо фармоиш'}</span>`):p.st==='in'?`<span class="stk in">● ${t('stin')}</span>`:p.st==='ord'?`<span class="stk ord">● ${t('stord')}</span>`:p.st==='hide'?`<span class="stk hd">Пинҳон</span>`:'';
 const img0=p=>p.im[0]||'';
+const capOf=id=>{const p=byId(id);return p&&p.q>0?Math.min(20,p.q):20};
 const sm=u=>String(u).startsWith('img/')?'sm':'';
 
-function norm(o,id){return{id,d:String(o.d||'').slice(0,4000),dt:String(o.dt||'').slice(0,4000),o:Number(o.o)||0,c:String(o.c||''),n:String(o.n||''),p:Number(o.p)||0,u:o.u==='c'?'c':'$',b:o.b==='new'?'new':'',h:!!o.h,st:['in','ord','hide'].includes(o.st)?o.st:'',x:!!o.x,w:[3,6,12,18,24,36].includes(+o.w)?+o.w:0,v:String(o.v||'').slice(0,300),im:(Array.isArray(o.im)?o.im:(o.i?[o.i]:[])).filter(okUrl).slice(0,MAXPH)}}
+function norm(o,id){return{id,d:String(o.d||'').slice(0,4000),dt:String(o.dt||'').slice(0,4000),o:Number(o.o)||0,c:String(o.c||''),n:String(o.n||''),p:Number(o.p)||0,u:o.u==='c'?'c':'$',b:o.b==='new'?'new':'',h:!!o.h,st:['in','ord','hide'].includes(o.st)?o.st:'',x:!!o.x,w:[3,6,12,18,24,36].includes(+o.w)?+o.w:0,q:(o.q===null||o.q===undefined||o.q===''||!isFinite(+o.q))?null:Math.max(0,Math.floor(+o.q)),v:String(o.v||'').slice(0,300),im:(Array.isArray(o.im)?o.im:(o.i?[o.i]:[])).filter(okUrl).slice(0,MAXPH)}}
 function build(){
  const seen={};P=[];
  BASE.forEach(b=>{seen[b.id]=1;const o=OV[b.id];if(o&&o.del)return;P.push(o?norm({...b,...o,d:o.d||b.d,dt:o.dt||b.dt,im:(o.im&&o.im.length)?o.im:((b.im&&b.im.length)?b.im:(b.i?[b.i]:[]))},b.id):norm(b,b.id))});
@@ -670,22 +672,31 @@ function openEdit(id){
  const p=id?byId(id):null;
  const d=p?{...p,im:[...p.im]}:{h:false,st:'',id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),c:cat||cats()[0]||'',n:'',p:0,u:'$',b:'',im:[]};
  let busy=false,delArm=false;
+ const T=(tg,ru)=>L==='ru'?ru:tg;
+ const ta='style="border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink)"';
  showMod(`<div class="ef"><h2>${p?'Таҳрири мол':'Моли нав'}</h2>
+ <section class="es"><h3>${T('📝 Маълумоти асосӣ','📝 Основное')}</h3>
  <label>Ном<input id="eN"></label>
- <div class="two"><label>Нарх (холӣ = «Нархро пурсед»)<input id="eP" type="number" inputmode="decimal" min="0" step="any" placeholder="масалан 120"></label><label>Асъор<select id="eU"><option value="$">$ доллар</option><option value="c">с. сомонӣ</option></select></label></div>
- <label>Категория<select id="eC">${cats().map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label>
- <label>Нархи кӯҳна (барои тахфиф, ихтиёрӣ)<input id="eO" type="number" inputmode="decimal" min="0" step="any" placeholder="масалан 140"></label>
- <label>Тавсиф ва хусусиятҳо — бо тоҷикӣ (ихтиёрӣ)<textarea id="eDt" rows="5" placeholder="Масалан: Қувва: 2400 Вт" style="border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink)"></textarea></label>
- <label>Описание и характеристики — по-русски (необязательно)<textarea id="eDs" rows="5" placeholder="Например: Мощность: 2400 Вт" style="border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink)"></textarea></label>
- <label>Ҳолат<select id="eSt"><option value="">— нишон надодан</option><option value="in">Дар анбор</option><option value="ord">Бо фармоиш</option><option value="hide">Пинҳон (харидорон намебинанд)</option></select></label>
- <label>Кафолат<select id="eW"><option value="0">— нишон надодан</option>${WOPT.map(n=>`<option value="${n}">${n} моҳ</option>`).join('')}</select></label>
+ <label>Категория<select id="eC">${cats().map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')}</select></label></section>
+ <section class="es"><h3>${T('💰 Нарх ва анбор','💰 Цена и наличие')}</h3>
+ <div class="ef2"><label>${T('Нарх','Цена')}<input id="eP" type="number" inputmode="decimal" min="0" step="any" placeholder="${T('холӣ = «Нархро пурсед»','пусто = «Цена по запросу»')}"></label><label>Асъор<select id="eU"><option value="$">$ доллар</option><option value="c">с. сомонӣ</option></select></label></div>
+ <div class="ef2"><label>${T('Нархи кӯҳна (тахфиф)','Старая цена (скидка)')}<input id="eO" type="number" inputmode="decimal" min="0" step="any" placeholder="${T('ихтиёрӣ','необязательно')}"></label><label>${T('Шумораи мол','Количество')}<input id="eQ" type="number" inputmode="numeric" min="0" step="1" placeholder="${T('дона','шт.')}"></label></div>
+ <div class="hint" id="eOff"></div>
+ <div class="ef2"><label>Ҳолат<select id="eSt"><option value="">— нишон надодан</option><option value="in">Дар анбор</option><option value="ord">Бо фармоиш</option><option value="hide">Пинҳон (харидорон намебинанд)</option></select></label><label>Кафолат<select id="eW"><option value="0">— нишон надодан</option>${WOPT.map(n=>`<option value="${n}">${n} моҳ</option>`).join('')}</select></label></div>
+ <div class="hint">${T('Шумораи молро холӣ гузоред, агар ҳисоб накунед. 0 = тамом шуд (бо фармоиш).','Оставьте количество пустым, если не ведёте учёт. 0 = закончился (под заказ).')}</div></section>
+ <section class="es"><h3>${T('🖼 Суратҳо','🖼 Фото')}</h3>
+ <div><div style="font-size:14px;color:var(--mute);margin-bottom:8px">Суратҳо (то ${MAXPH}). Аввалинаш — сурати асосӣ. ★ = асосӣ кардан.</div><div class="phs" id="phs"></div><div class="hint" id="upm" style="margin-top:6px"></div></div></section>
+ <section class="es"><h3>${T('📄 Тавсиф ва хусусиятҳо','📄 Описание и характеристики')}</h3>
+ <label>${T('Бо тоҷикӣ','По-таджикски')}<textarea id="eDt" rows="5" placeholder="Масалан: Қувва: 2400 Вт" ${ta}></textarea></label>
+ <label>${T('Бо русӣ','По-русски')}<textarea id="eDs" rows="5" placeholder="Например: Мощность: 2400 Вт" ${ta}></textarea></label></section>
+ <section class="es"><h3>${T('⚙️ Иловагӣ','⚙️ Дополнительно')}</h3>
  <label>Видео (ссылкаи Instagram / YouTube / TikTok, ихтиёрӣ)<input id="eV" type="url" placeholder="https://www.instagram.com/reel/…"></label>
- <label class="chk"><input type="checkbox" id="eB"> Нишони «Нав»</label>
- <label class="chk"><input type="checkbox" id="eH"> Нишони «🔥 Хит»</label>
- <div><div style="font-size:14px;color:var(--mute);margin-bottom:8px">Суратҳо (то ${MAXPH}). Аввалинаш — сурати асосӣ. ★ = асосӣ кардан.</div><div class="phs" id="phs"></div><div class="hint" id="upm" style="margin-top:6px"></div></div>
+ <div class="ef2"><label class="chk"><input type="checkbox" id="eB"> Нишони «Нав»</label><label class="chk"><input type="checkbox" id="eH"> Нишони «🔥 Хит»</label></div></section>
  <div class="hint" id="eM"></div>
- <div class="ebt"><button class="go" id="eS" style="background:var(--green)">Захира кардан</button>${p?'<button class="del" id="eD">Нест кардан</button>':''}</div></div>`);
- $('#eN').value=d.n;$('#eSt').value=d.st||'';$('#eH').checked=!!d.h;$('#eO').value=d.o>0?d.o:'';$('#eDs').value=d.d||'';$('#eDt').value=d.dt||'';$('#eP').value=d.p>0?d.p:'';$('#eU').value=d.u;$('#eC').value=d.c;$('#eB').checked=d.b==='new';$('#eW').value=String(d.w||0);$('#eV').value=d.v||'';
+ <div class="ebt esave"><button class="go" id="eS" style="background:var(--green)">Захира кардан</button>${p?'<button class="del" id="eD">Нест кардан</button>':''}</div></div>`);
+ $('#eN').value=d.n;$('#eSt').value=d.st||'';$('#eH').checked=!!d.h;$('#eO').value=d.o>0?d.o:'';$('#eDs').value=d.d||'';$('#eDt').value=d.dt||'';$('#eP').value=d.p>0?d.p:'';$('#eU').value=d.u;$('#eC').value=d.c;$('#eB').checked=d.b==='new';$('#eW').value=String(d.w||0);$('#eV').value=d.v||'';$('#eQ').value=(d.q!=null&&d.q!=='')?d.q:'';
+ const offUp=()=>{const pr=parseFloat($('#eP').value)||0,ol=parseFloat($('#eO').value)||0;$('#eOff').textContent=pr>0&&ol>pr?T('Тахфиф: −','Скидка: −')+Math.round((1-pr/ol)*100)+'%':(ol>0&&ol<=pr?T('Нархи кӯҳна бояд аз нарх калонтар бошад.','Старая цена должна быть больше цены.'):'')};
+ $('#eP').oninput=offUp;$('#eO').oninput=offUp;offUp();
  function phs(){
   $('#phs').innerHTML=d.im.map((u,i)=>`<div class="ph"><img src="${esc(u)}" alt="">${i===0?'<span class="m">асосӣ</span>':`<button class="f" data-f="${i}" aria-label="Асосӣ кардан">★</button>`}<button class="k" data-k="${i}" aria-label="Нест кардан">×</button></div>`).join('')+
   (d.im.length<MAXPH?`<label class="ph add">+ Сурат<input type="file" accept="image/*" multiple hidden id="eF"></label>`:'');
@@ -706,7 +717,7 @@ function openEdit(id){
   if(busy){$('#eM').textContent='Интизор шавед, сурат бор мешавад…';return}
   const n=$('#eN').value.trim();if(!n){$('#eM').textContent='Номи молро нависед.';return}
   if(!DB){$('#eM').textContent='Захира дастнорас аст. Саҳифаро аз нав кушоед.';return}
-  const doc={id:d.id,d:$('#eDs').value.trim(),dt:$('#eDt').value.trim(),o:parseFloat($('#eO').value)||0,n,p:parseFloat($('#eP').value)||0,u:$('#eU').value,c:$('#eC').value,b:$('#eB').checked?'new':'',h:$('#eH').checked,st:$('#eSt').value,w:+$('#eW').value||0,v:okVid($('#eV').value.trim())?$('#eV').value.trim():'',im:d.im,t:OV[d.id]?.t||Date.now()};
+  const doc={id:d.id,d:$('#eDs').value.trim(),dt:$('#eDt').value.trim(),o:parseFloat($('#eO').value)||0,n,p:parseFloat($('#eP').value)||0,u:$('#eU').value,c:$('#eC').value,b:$('#eB').checked?'new':'',h:$('#eH').checked,st:$('#eSt').value,w:+$('#eW').value||0,q:($('#eQ').value.trim()===''?null:Math.max(0,Math.floor(+$('#eQ').value)||0)),v:okVid($('#eV').value.trim())?$('#eV').value.trim():'',im:d.im,t:OV[d.id]?.t||Date.now()};
   $('#eS').disabled=true;$('#eM').textContent='Захира мешавад…';
   try{await DB.doc('p/'+d.id).set(doc);OV[d.id]=doc;build();chips();render();update();hideMod()}
   catch(e){$('#eS').disabled=false;$('#eM').textContent='Захира нашуд: '+(e&&e.message||'хато')}
@@ -1283,10 +1294,10 @@ document.addEventListener('click',e=>{
  const ed=e.target.closest('[data-e]');if(ed){e.preventDefault();openEdit(ed.dataset.e);return}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(a==='qclr'){$('#q').value='';shown=24;draw();return}
-  if(a==='add'){cart[v]=Math.min(20,(cart[v]||0)+1);save();say(t('inc'));draw();return}
+  if(a==='add'){cart[v]=Math.min(capOf(v),(cart[v]||0)+1);save();say(t('inc'));draw();return}
  if(a==='fav'){FAV=FAV.includes(v)?FAV.filter(x=>x!==v):[...FAV,v];saveFav();b.setAttribute('aria-pressed',FAV.includes(v));counts();if(route()==='fav')draw();return}
  if(a==='cmp'){toggleCmp(v);counts();document.querySelectorAll(`[data-a="cmp"]`).forEach(x=>x.setAttribute('aria-pressed',CMP.includes(x.dataset.v)));return}
- if(a==='plus'){cart[v]=Math.min(20,(cart[v]||0)+1);save();draw();return}
+ if(a==='plus'){cart[v]=Math.min(capOf(v),(cart[v]||0)+1);save();draw();return}
  if(a==='less'){if(--cart[v]<=0)delete cart[v];save();draw();return}
  if(a==='rm'){delete cart[v];save();draw();return}
  if(a==='loadmore'){shown+=24;draw();return}

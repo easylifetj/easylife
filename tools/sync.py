@@ -284,7 +284,7 @@ def gen_seo(prods, cfg):
                 print('card failed %s: %r' % (p['id'], e), file=sys.stderr)
                 imgabs = PUB + 'logo.png'
         offer = {'@type': 'Offer', 'url': url,
-                 'availability': 'https://schema.org/' + ('PreOrder' if p.get('st') == 'ord' else 'InStock'),
+                 'availability': 'https://schema.org/' + ('PreOrder' if (p.get('st') == 'ord' or p.get('q') == 0) else 'InStock'),
                  'seller': {'@type': 'Organization', 'name': SHOP}}
         if (p.get('p') or 0) > 0:
             offer['price'] = p['p']
@@ -310,7 +310,7 @@ def gen_seo(prods, cfg):
             f.write(html)
         if (p.get('p') or 0) > 0:
             crm.append({'id': p['id'], 'n': p['n'], 'p': p['p'], 'o': p.get('o') or 0,
-                        'u': p.get('u'), 'st': p.get('st'), 'w': p.get('w') or 0, 'url': url})
+                        'u': p.get('u'), 'st': p.get('st'), 'q': p.get('q'), 'w': p.get('w') or 0, 'url': url})
     with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
