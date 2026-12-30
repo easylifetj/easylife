@@ -310,7 +310,8 @@ def gen_seo(prods, cfg):
             f.write(html)
         if (p.get('p') or 0) > 0:
             crm.append({'id': p['id'], 'n': p['n'], 'p': p['p'], 'o': p.get('o') or 0,
-                        'u': p.get('u'), 'st': p.get('st'), 'q': p.get('q'), 'w': p.get('w') or 0, 'url': url})
+                        'u': p.get('u'), 'st': p.get('st'), 'q': p.get('q'), 'w': p.get('w') or 0, 'url': url,
+                        'im': [PUB + u for u in (p.get('im') or []) if u.startswith('img/')][:10]})
     with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
