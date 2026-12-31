@@ -165,7 +165,7 @@ img.noimg{width:55%!important;max-width:160px;height:auto;opacity:.18;filter:gra
 .card h3{font-size:15px;font-weight:500;line-height:1.3;flex:1}
 .brd{font-size:12px;font-weight:700;color:var(--mute);text-transform:none;margin-top:4px}
 .fd{font-size:12px;color:var(--act);font-weight:600}
-.cb{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.conx{text-align:left;margin:14px auto;max-width:440px;padding-left:22px;display:grid;gap:8px;font-size:15px}.conx li::marker{font-weight:800;color:var(--act,#1b7a3a)}.cocs.c3h{grid-template-columns:repeat(3,1fr)}.cocs.c3h .coc small{font-size:12px}@media(max-width:520px){.cocs.c3h{grid-template-columns:1fr 1fr}.cocs.c3h .coc:last-child{grid-column:1/-1}}.comore summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}.comore summary::-webkit-details-marker{display:none}.comore summary small{color:var(--mute,#6b7280);font-size:14px}.comore[open] summary{margin-bottom:12px}.comore .comin h2{font-size:17px}.cb2{display:flex;gap:6px}.cb2 .btn{flex:1;margin:0;min-height:40px;padding-inline:8px}.cb2 .btn.ic{flex:0 0 44px;padding:0;background:var(--bg);color:var(--ink);border:2px solid var(--line)}.cb2 .btn.ic svg{width:20px;height:20px}.btn.ask{white-space:nowrap;font-size:14px;padding-inline:8px}.cb{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .cb .btn{margin-top:0}
 .btn.now{background:transparent;color:var(--act);border:1.5px solid var(--act)}
 .rowx{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/5);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
@@ -492,6 +492,28 @@ body[data-r=done] .fwa{display:none}
 .spd dd.spf{text-align:left!important;font-weight:400!important}
 .spt td.sph{font-weight:800;color:var(--ink);padding-top:14px;border-bottom:2px solid var(--line)}
 .spd dt{flex:0 0 38%}.spd dd{text-align:right}
+
+/* compact mobile header & top of pages */
+@media(max-width:760px){
+ .topb{font-size:12px}.topb .w{min-height:30px;gap:4px 12px}.topb .lang button{min-height:22px;padding:0 9px;font-size:12px}
+ header .w{gap:6px 8px;padding-block:6px}
+ .logo img{height:36px;width:auto}
+ .bk{width:38px;height:38px;font-size:19px;margin-right:2px}
+ .hi{width:38px;height:38px}
+ #q{height:40px;font-size:15px;padding:0 12px}#find button{width:40px}#find{border-radius:10px}
+ .edt,.edt.prb{order:6;min-height:30px;padding:3px 10px;font-size:13px;border-radius:8px}
+ header .edt+.edt{margin-left:0}
+ .mqt span{padding:5px 0}.mqt i{padding:5px 14px}.mq{font-size:12.5px}
+ .hd{margin-bottom:10px}.sec .hd h1{font-size:26px}
+ .chips{margin-top:8px}.chip{min-height:36px;padding:0 12px;font-size:14px}
+ .chips.sm2 .chip{min-height:32px;font-size:13px;padding:0 11px}
+ .ctb{padding:6px 0;margin:4px 0 2px;gap:6px}.ctb .flbtn,.ctb select{min-height:38px;font-size:14px}.ctb .flbtn{padding:0 10px;border-width:1.5px}.vmt button{height:34px;width:38px}
+ .ccount{margin:4px 0;font-size:13px}
+ .hg{padding-block:14px;gap:12px}.ht h1{font-size:23px;margin-bottom:10px}.hb{margin-bottom:10px}.hb li{font-size:12px;padding:5px 9px}
+ .ht .acts .btn{min-height:42px;padding:0 16px}
+ .sl-own img{max-height:220px}
+ body.scd header .edt,body.scd header .catb{display:none}
+}
 </style>
 <script>
 (function(){const n=()=>{if(location.hash.startsWith('#/'))history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(2))};n();addEventListener('hashchange',n,true)})();
@@ -826,6 +848,7 @@ const empty=(h,d)=>`<div class="void"><h1 tabindex="-1">${h}</h1><p class="mute"
 const waLink=txt=>'https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
 
 
+addEventListener('scroll',()=>{const on=scrollY>140;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});
 /* ---------- bilingual search ---------- */
 const SNORM=x=>String(x||'').toLowerCase().replace(/ё/g,'е').replace(/ӣ/g,'и').replace(/ӯ/g,'у').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/ҳ/g,'х').replace(/ҷ/g,'ч').replace(/[«»"'(),.\/\-]+/g,' ');
 const SYN=[['дарзмол','утюг'],['бугдиханд','отпарив'],['бугген','парогенер'],['тахтаи дарзмол','гладильн'],['чангкашак','пылесос'],['робот','робот'],['кахвамошин','кофемаш'],['кахва','кофе'],['чойник','чайник'],['гуштким','мясоруб'],['афшур','соковыжим'],['омехт','миксер'],['мултивар','мультивар'],['мултипеч','мультипеч'],['гарм','печ'],['духовк','духовк'],['яхдон','холодильн'],['телевиз','телевиз'],['мӯй','волос'],['муй','волос'],['фен','фен'],['тарошидан','брит'],['риш','бород'],['тарозу','весы'],['тароз','весы'],['хаво','воздух'],['намнок','увлажн'],['тоза','очист'],['шустан','мою'],['электрогрил','электрогрил'],['грил','грил'],['аэрогрил','аэрогрил'],['браун','braun'],['филипс','philips'],['тефал','tefal'],['тефаль','tefal'],['дайсон','dyson'],['делонги','delonghi'],['бош','bosch'],['самсунг','samsung'],['элжи','lg'],['лж','lg'],['дриме','dreame'],['мулинекс','moulinex'],['панасоник','panasonic'],['евролюкс','eurolux'],['дювел','duvel'],['ровента','rowenta']];
