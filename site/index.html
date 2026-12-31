@@ -1533,7 +1533,7 @@ function openOrd(id,pre){const o0=id&&ORD[id];const d=o0?JSON.parse(JSON.stringi
  const crTo=how=>{const cr=$('#oCr').value.trim(),cp=phDigits(cr);if(cp.length!==9){$('#oCrM').textContent=L==='ru'?'Укажите телефон курьера (9 цифр).':'Телефони курерро нависед (9 рақам).';$('#oCrM').style.color='#c0392b';$('#oCr').focus();return}
   d.cr=cr;try{localStorage.setItem('el_courier',cr)}catch(e){}
   if(!d.dk){d.dk=Math.random().toString(36).slice(2,8);if(ORD[d.id]&&DB){const sv={...ORD[d.id],dk:d.dk,cr};DB.doc('o/'+d.id).set(JSON.parse(JSON.stringify(sv))).then(()=>{ORD[d.id]=sv}).catch(()=>{})}}
-  const fi=(d.items||[]).find(i=>i.id&&byId(i.id)),dl=PUB_URL+(fi?'p/'+hashOf(fi.id)+'/':'')+'#dlv-'+ordEnc({i:d.id,n:d.no,k:d.dk,s:oSum(d),py:$('#oPy').value,l:L==='ru'?'ru':'tg'});
+  const fi=(d.items||[]).find(i=>i.id&&byId(i.id)),dl=PUB_URL+(fi?'p/'+hashOf(fi.id)+'/':'')+'?t='+Date.now().toString(36)+'#dlv-'+ordEnc({i:d.id,n:d.no,k:d.dk,s:oSum(d),py:$('#oPy').value,l:L==='ru'?'ru':'tg'});
   const t=crMsg()+'\n\n'+(L==='ru'?'✅ После передачи заказа нажмите:\n':'✅ Баъди супоридан пахш кунед:\n')+dl;
   if(how==='sms'){const a=document.createElement('a');a.href=`sms:+992${cp}?body=${encodeURIComponent(t)}`;a.target='_top';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else window.open(`https://wa.me/992${cp}?text=${encodeURIComponent(t)}`,'_blank','noopener');
   $('#oCrM').textContent=how==='sms'?(L==='ru'?'✓ SMS открыто — нажмите «Отправить».':'✓ SMS кушода шуд — «Фиристодан»-ро пахш кунед.'):(L==='ru'?'✓ WhatsApp открыт — нажмите «Отправить».':'✓ WhatsApp кушода шуд — «Фиристодан»-ро пахш кунед.');$('#oCrM').style.color='var(--act)'};
