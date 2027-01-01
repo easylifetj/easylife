@@ -537,6 +537,13 @@ body[data-r=done] .fwa{display:none}
 .mq.big i{padding:0 12px}
 .mq.big .mql{border-radius:10px;padding:3px 8px;box-shadow:none}.mq.big .mql img{height:clamp(22px,3.2vw,30px)}.mq.big span.mql{padding:3px 8px}
 @media(max-width:760px){.mq.big{font-size:14px}.mq.big .mqt>span:not(.mql){padding:6px 12px}.mq.big i{padding:0 8px}.mq.big .mql img{height:22px}}
+
+/* design cleanup */
+.off{background:#e53935;color:#fff}
+.card h3{flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.card .cb{margin-top:auto}
+.card .brd{min-height:1.2em}
+.btn.wa{background:var(--act);color:var(--on)}
 </style>
 <script>
 (function(){const n=()=>{if(location.hash.startsWith('#/'))history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(2))};n();addEventListener('hashchange',n,true)})();
@@ -864,7 +871,7 @@ const cmpBtn=p=>`<button class="hrt cmpk" data-a="cmp" data-v="${esc(p.id)}" ari
 const askTx=p=>(L==='ru'?'Здравствуйте! Сколько стоит этот товар?':'Ассалому алейкум! Нархи ин мол чанд аст?')+'\n'+nm(p)+'\n'+PUB_URL+'p/'+hashOf(p.id)+'/';
 const askBtn=p=>`<a class="btn wa ask" target="_blank" rel="noopener" href="${esc(waLink(askTx(p)))}">💬 ${t('askB')}</a>`;
 const buyBtn=(p,ctx)=>edit?`<button class="btn y" data-e="${esc(p.id)}">✎ Таҳрир</button>`:!(p.p>0)?askBtn(p):inCart(p.id)?`<a class="btn q" href="#cart">${t('inc')}</a>`:ctx==='card'?`<div class="cb2"><button class="btn ic" data-a="add" data-v="${esc(p.id)}" aria-label="${t('add')}" title="${t('add')}">${IC.cart||'🛒'}</button><button class="btn" data-a="now" data-v="${esc(p.id)}">${t('buyS')}</button></div>`:`<button class="btn" data-a="add" data-v="${esc(p.id)}">${t('add')}</button>`;
-const badges=p=>`<span class="bds">${typeof dealOf==='function'&&dealOf(p.id)?`<span class="off dl">🔥 ${t('qDeal').replace('🔥 ','')}</span>`:''}${disc(p)?`<span class="off">−${disc(p)}%</span>`:''}${p.h?`<span class="off ht">🔥 ${t('hit')}</span>`:''}${p.b==='new'?`<span class="off nw">${t('nw')}</span>`:''}</span>`;
+const badges=p=>{const dl=typeof dealOf==='function'&&dealOf(p.id),d=disc(p);const b=d?`<span class="off${dl?' dl':''}">${dl?'🔥 ':''}−${d}%</span>`:p.h?`<span class="off ht">🔥 ${t('hit')}</span>`:p.b==='new'?`<span class="off nw">${t('nw')}</span>`:dl?`<span class="off dl">🔥</span>`:'';return `<span class="bds">${b}</span>`};
 function card(p){const br=brandOf(p.n);return `<article class="card${p.st==='hide'?' hdn':''}"><a class="pic" href="#${hashOf(p.id)}" aria-label="${esc(nm(p))}">${imgTag(img0(p),nm(p),1)}</a>${edit&&!img0(p)?'<span class="need">📷 Сурат лозим</span>':''}${badges(p)}<span class="tb">${heartBtn(p)}</span>${br?`<div class="brd">${br}</div>`:''}<h3><a href="#${hashOf(p.id)}">${esc(nm(p))}</a></h3>${rateMini(p)}${priceHtml(p)}${stHtml(p)}${p.w?`<span class="cw">🛡 ${p.w} ${t('mo')}</span>`:''}<div class="cb">${buyBtn(p,'card')}</div></article>`}
 const grid=a=>`<div class="grid">${a.map(card).join('')}</div>`;
 const empty=(h,d)=>`<div class="void"><h1 tabindex="-1">${h}</h1><p class="mute">${d}</p><a class="btn" href="#catalog" data-a="all">${t('openCat')}</a></div>`;
@@ -1467,7 +1474,7 @@ function toggleMM(){const m=$('#mm');if(m.hidden){m.innerHTML=`<div class="w mmi
 function closeMM(){const m=$('#mm');if(m&&!m.hidden){m.hidden=true;$('#catB').setAttribute('aria-expanded','false')}}
 document.addEventListener('click',e=>{if(!e.target.closest('#mm')&&!e.target.closest('#catB'))closeMM()},true);
 /* ---------- language & edit ---------- */
-function applyLang(){document.documentElement.lang=L==='tg'?'tg':'ru';$('#mqtop').innerHTML=mqHtml();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#q').placeholder=t('search');$('#lt').setAttribute('aria-pressed',L==='tg');$('#lr').setAttribute('aria-pressed',L==='ru');if($('#prB'))$('#prB').textContent='📋 Нархҳо';if($('#fpL')){$('#fpL').textContent=t('payAcc');$('#fpC').textContent=t('coCash')}if(canEdit)$('#edT').textContent=edit?'✓ Анҷом':'✎ Таҳрир';draw();adm();ruWalk(document.body)}
+function applyLang(){document.documentElement.lang=L==='tg'?'tg':'ru';$('#mqtop').innerHTML='';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#q').placeholder=t('search');$('#lt').setAttribute('aria-pressed',L==='tg');$('#lr').setAttribute('aria-pressed',L==='ru');if($('#prB'))$('#prB').textContent='📋 Нархҳо';if($('#fpL')){$('#fpL').textContent=t('payAcc');$('#fpC').textContent=t('coCash')}if(canEdit)$('#edT').textContent=edit?'✓ Анҷом':'✎ Таҳрир';draw();adm();ruWalk(document.body)}
 $('#lt').onclick=()=>{L='tg';try{localStorage.setItem('el_shop_lang',L)}catch(e){}applyLang()};
 $('#lr').onclick=()=>{L='ru';try{localStorage.setItem('el_shop_lang',L)}catch(e){}applyLang()};
 $('#edT').onclick=()=>setEdit(!edit);
