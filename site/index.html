@@ -513,7 +513,6 @@ body[data-r=done] .fwa{display:none}
  .hg{padding-block:14px;gap:12px}.ht h1{font-size:23px;margin-bottom:10px}.hb{margin-bottom:10px}.hb li{font-size:12px;padding:5px 9px}
  .ht .acts .btn{min-height:42px;padding:0 16px}
  .sl-own img{max-height:220px}
- body.scd header .edt,body.scd header .catb{display:none}
 }
 
 /* desktop / tablet header fixes */
@@ -862,7 +861,7 @@ const empty=(h,d)=>`<div class="void"><h1 tabindex="-1">${h}</h1><p class="mute"
 const waLink=txt=>'https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
 
 
-addEventListener('scroll',()=>{const on=scrollY>140;if(document.body.classList.contains('scd')!==on)document.body.classList.toggle('scd',on)},{passive:true});
+
 {const hd=document.querySelector('header');if(hd&&'ResizeObserver' in window){new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')).observe(hd)}}
 /* ---------- bilingual search ---------- */
 const SNORM=x=>String(x||'').toLowerCase().replace(/ё/g,'е').replace(/ӣ/g,'и').replace(/ӯ/g,'у').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/ҳ/g,'х').replace(/ҷ/g,'ч').replace(/[«»"'(),.\/\-]+/g,' ');
