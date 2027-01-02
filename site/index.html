@@ -566,7 +566,7 @@ body[data-r=done] .fwa{display:none}
 .abt{padding-top:16px}
 .abh{position:relative;border-radius:20px;overflow:hidden;min-height:340px;display:grid}
 .abh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.abht{position:relative;align-self:end;padding:28px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 70%,transparent);color:#fff}
+.abht{position:relative;align-self:end;padding:28px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.55) 65%,rgba(0,0,0,.15));color:#fff}.abht h1,.abht p{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .abht h1{font-size:clamp(26px,4vw,40px);margin:0 0 8px}.abht p{max-width:640px;margin:0 0 14px;font-size:16px;opacity:.95}
 .abht .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
 .abg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.abg h2,.abv h2{font-size:20px;margin:0 0 10px}
@@ -575,9 +575,19 @@ body[data-r=done] .fwa{display:none}
 .abgal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.abgal button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:var(--tile)}.abgal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.abgal button:hover img{transform:scale(1.04)}
 .abbr{display:flex;flex-wrap:wrap;gap:8px}.abbr a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--card)}
 .abv{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}.abv p{display:flex;gap:8px;align-items:center;margin:6px 0}.abv svg{flex:none;color:var(--act)}
-.abx img{width:100%;max-height:75vh;object-fit:contain;border-radius:12px;background:#000}.abxn{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px}
+.abxi{position:relative;display:grid;min-height:min(60vh,420px);background:#111;border-radius:12px;overflow:hidden}.abxi img{grid-area:1/1;width:100%;height:100%;max-height:75vh;object-fit:contain;transition:opacity .25s}.abxi img.ld{opacity:0}.abspin{grid-area:1/1;place-self:center;width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:abs 0.8s linear infinite}.abx.ok .abspin{display:none}.abx.ok .abxi{min-height:0}@keyframes abs{to{transform:rotate(360deg)}}.abxn{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px}
 .shs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.shs img{width:100%;height:220px;object-fit:cover;border-radius:16px}
 @media(max-width:760px){.abh{min-height:260px;border-radius:16px}.abht{padding:18px}.abht p{font-size:14px}.abg{grid-template-columns:1fr}.abgal{grid-template-columns:1fr 1fr;gap:8px}.shs{grid-template-columns:1fr 1fr}.shs img{height:130px}.shs img:first-child{grid-column:1/-1;height:180px}.abv{flex-direction:column;align-items:stretch}}
+
+/* a11y & polish */
+html,body{overflow-x:clip}
+.hdots button{position:relative}.hdots button::before{content:"";position:absolute;inset:-12px -4px}
+#lt,#lr{min-height:32px;min-width:38px}
+@media(max-width:760px){.edt{min-height:36px}}
+:focus-visible{outline:3px solid var(--act,#4caf1a);outline-offset:2px}
+.bbar:not(.on){transform:translateY(calc(100% + 90px));visibility:hidden;transition:transform .25s,visibility 0s .25s}
+body.bbon .fwa{opacity:0;pointer-events:none}.fwa{transition:opacity .2s}
+@media(max-width:760px){.fwa{width:50px;height:50px;left:12px}.fwa svg{width:26px;height:26px}}
 </style>
 <script>
 (function(){const n=()=>{if(location.hash.startsWith('#/'))history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(2))};n();addEventListener('hashchange',n,true)})();
@@ -989,7 +999,7 @@ const VIEWS={
   const sim=P.filter(x=>vis(x)&&x.c===p.c&&x.id!==p.id).sort((a,b)=>(b.p>0)-(a.p>0)).slice(0,4);
   return `<section class="sec w"><a class="mute" href="#catalog" data-a="cat" data-v="${esc(p.c)}">← ${esc(cn(p.c))}</a><div class="two" style="margin-top:12px">
   <div><div class="big"><div class="gal" id="gal">${ph.map(u=>`<div>${imgTag(u,nm(p))}</div>`).join('')}</div>${badges(p)}${ph.length>1?`<button class="gn l" data-a="gp" aria-label="‹">‹</button><button class="gn r" data-a="gx" aria-label="›">›</button>`:''}</div>
-  ${ph.length>1?`<div class="ths">${ph.map((u,i)=>`<button data-a="gi" data-v="${i}" aria-current="${i===0}">${imgTag(u,'')}</button>`).join('')}</div>`:''}</div>
+  ${ph.length>1?`<div class="ths">${ph.map((u,i)=>`<button data-a="gi" data-v="${i}" aria-current="${i===0}" aria-label="${L==='ru'?'Фото':'Сурат'} ${i+1}">${imgTag(u,'')}</button>`).join('')}</div>`:''}</div>
   <div><h1 tabindex="-1" class="ih">${esc(nm(p))}</h1>${rateLine(p)}${head?`<p class="mute">${esc(head)}</p>`:''}<div class="bigp">${priceHtml(p)}</div>${stHtml(p)}${p.w?`<div class="wb">🛡 ${t('wTx')(p.w)}</div>`:''}
   <div class="acts">${buyBtn(p)}${edit||!(p.p>0)?'':`<button class="btn now" data-a="now" data-v="${esc(p.id)}">${t('buyNow')}</button>`}${heartBtn(p)}${cmpBtn(p)}<button class="hrt" data-a="share" data-v="${esc(p.id)}" aria-label="${t('share')}">${IC.link}</button></div>
   ${dlvToday(p)}${ntfHtml(p)}${p.p>0?'':`<p class="mute" style="font-size:14px;margin:8px 0 0">${t('askWhy')}</p>`}<a class="btn wa" style="width:100%;margin-top:10px${p.p>0?'':';display:none'}" target="_blank" rel="noopener" href="${waLink(t('hello')+'\n'+nm(p))}">${t('ask2')}</a><a class="btn call" href="tel:+992918565676">${t('call')}</a>${okVid(p.v)?`<a class="vidb" href="${esc(p.v)}" target="_blank" rel="noopener">${t('vid')}</a>`:''}<div class="payrow"><span>${t('payAcc')}</span><div class="pays"><span class="cash">💵 ${t('coCash')}</span><img src="pay_alif.png" alt="Alif" width="78" height="36"><img src="pay_dc.png" alt="DC City Dushanbe" width="78" height="36"></div></div>${dealAdm(p)}<div class="mute" id="shm" style="font-size:14px;margin-top:8px"></div>
@@ -1073,11 +1083,19 @@ VIEWS.about=function(){const R=L==='ru',ph=[1,2,3,4,5,6];
  const br=['DeLonghi','Philips','Braun','Tefal','Bosch','Dyson','Samsung','LG','Moulinex','Panasonic','Dreame','Eurolux','Arshia','Duvel'];
  return `<section class="abt w"><div class="abh"><img src="about/shop1.jpg" alt="${esc(T.h)}" decoding="async"><div class="abht"><h1 tabindex="-1">${T.h}</h1><p>${T.lead}</p><div class="acts"><a class="btn" href="#catalog" data-a="all">${T.cat}</a><a class="btn ghost" href="${waLink(t('hello'))}" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
  <div class="abg"><div class="box"><h2>${T.s1h}</h2><p>${T.s1}</p></div><div class="box"><h2>${T.s2h}</h2><ul class="abl">${T.li.map(x=>`<li>${SV.shield}<span>${x}</span></li>`).join('')}</ul></div></div>
- <h2 class="abs">${T.gal}</h2><div class="abgal">${ph.map(i=>`<button type="button" data-ph="${i}" aria-label="${T.gal} ${i}"><img src="about/shop${i}s.jpg" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
+ <h2 class="abs">${T.gal}</h2><div class="abgal">${ph.map(i=>`<button type="button" data-ph="${i}" aria-label="${T.gal} ${i}"><img src="about/shop${i}s.jpg" alt="" decoding="async"></button>`).join('')}</div>
  <h2 class="abs">${T.s3h}</h2><div class="abbr">${br.map(b=>`<a href="#catalog" data-a="brand" data-v="${b}">${b}</a>`).join('')}</div>
  <div class="box abv"><div><h2>${T.vh}</h2><p>${SV.pin}<span>${T.addr}</span></p><p>${SV.clock}<span>${T.hr}</span></p><p>📞 <a href="tel:+992918565676">+992 91 856 56 76</a> · <a href="https://www.instagram.com/easylife.tj" target="_blank" rel="noopener">@easylife.tj</a></p></div><a class="btn lime" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Рынок Корвон Душанбе')}" target="_blank" rel="noopener">${T.map}</a></div></section>`};
-function bindAbout(){document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{let i=+b.dataset.ph;const show=()=>{showMod(`<div class="abx"><img src="about/shop${i}.jpg" alt=""><div class="abxn"><button type="button" class="btn ghost" id="abP">‹</button><span>${i} / 6</span><button type="button" class="btn ghost" id="abN">›</button></div></div>`);$('#abP').onclick=()=>{i=i>1?i-1:6;show()};$('#abN').onclick=()=>{i=i<6?i+1:1;show()}};show()})}
-function shopStrip(){const R=L==='ru';return `<section class="sec w"><div class="hd"><h2>${R?'Наш магазин':'Мағозаи мо'}</h2><a href="#about">${R?'Подробнее':'Муфассал'} →</a></div><a class="shs" href="#about">${[1,3,5].map(i=>`<img src="about/shop${i}s.jpg" alt="" loading="lazy" decoding="async">`).join('')}</a></section>`}
+function bindAbout(){const N=6,pre=new Set();const load=i=>{if(pre.has(i))return;pre.add(i);const im=new Image();im.decoding='async';im.src=`about/shop${i}.jpg`};
+ const open=i=>{const nx=d=>((i-1+d+N)%N)+1;
+  showMod(`<div class="abx" id="abx"><div class="abxi"><img id="abS" src="about/shop${i}s.jpg" alt=""><img id="abL" class="ld" src="about/shop${i}.jpg" alt="${L==='ru'?'Фото магазина':'Сурати мағоза'} ${i}" decoding="async"><span class="abspin" aria-hidden="true"></span></div><div class="abxn"><button type="button" class="btn ghost" id="abP" aria-label="‹">‹</button><span>${i} / ${N}</span><button type="button" class="btn ghost" id="abN" aria-label="›">›</button></div></div>`);
+  const li=$('#abL'),box=$('#abx');const ok=()=>{li.classList.remove('ld');box.classList.add('ok')};if(li.complete&&li.naturalWidth)ok();else{li.onload=ok;li.onerror=()=>box.classList.add('ok')}
+  load(nx(1));load(nx(-1));
+  $('#abP').onclick=()=>{i=nx(-1);open(i)};$('#abN').onclick=()=>{i=nx(1);open(i)};
+  let x0=null;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){i=nx(dx<0?1:-1);open(i)}},{passive:true})};
+ document.querySelectorAll('.abgal [data-ph]').forEach(b=>b.onclick=()=>open(+b.dataset.ph));
+ document.onkeydown=e=>{if(!$('#abx'))return;if(e.key==='ArrowRight')$('#abN').click();else if(e.key==='ArrowLeft')$('#abP').click()}}
+function shopStrip(){const R=L==='ru';return `<section class="sec w"><div class="hd"><h2>${R?'Наш магазин':'Мағозаи мо'}</h2><a href="#about">${R?'Подробнее':'Муфассал'} →</a></div><a class="shs" href="#about" aria-label="${R?'Наш магазин':'Мағозаи мо'}">${[1,3,5].map(i=>`<img src="about/shop${i}s.jpg" alt="" loading="lazy" decoding="async">`).join('')}</a></section>`}
 function heroHtml(){const S=heroSlides();const own=HERO.img&&okUrl(HERO.img);
  const slides=(own?[`<div class="sl sl-own"><img src="${esc(HERO.img)}" alt="Easy Life"></div>`]:[]).concat(S.map(({p,lab})=>`<div class="sl"><a class="slp" href="#${hashOf(p.id)}">${imgTag(img0(p),nm(p))}${disc(p)>0?`<span class="sld">−${disc(p)}%</span>`:''}</a><div class="slt"><span class="slb">${esc(lab)}</span><a class="sln" href="#${hashOf(p.id)}">${esc(nm(p))}</a><div class="slpr">${priceHtml(p)}</div>${dealOf(p.id)?cdHtml(dealOf(p.id).until):''}<div class="slac">${buyBtn(p)}<a class="btn ghost" href="#${hashOf(p.id)}">${t('slGo')}</a></div></div></div>`));
  const n=slides.length;
@@ -1157,9 +1175,9 @@ function bindSug(){const q=$('#q'),f=$('#find');if(!q||$('#sug'))return;const bo
  document.addEventListener('click',e=>{if(!e.target.closest('#find'))box.hidden=true});
  box.addEventListener('click',e=>{if(e.target.closest('a')){box.hidden=true;if(e.target.closest('.sgi'))q.value=''}})}
 /* sticky buy bar */
-function bindBuyBar(p){const old=$('#bbar');if(old)old.remove();if(!p||edit)return;const main=document.querySelector('.ih')&&document.querySelector('.acts');if(!main)return;
+function bindBuyBar(p){const old=$('#bbar');if(old){old._io&&old._io.disconnect();old.remove()}document.body.classList.remove('bbon');if(!p||edit)return;const main=document.querySelector('.ih')&&document.querySelector('.acts');if(!main)return;
  const bar=document.createElement('div');bar.id='bbar';bar.className='bbar';bar.innerHTML=`<span class="bbi">${imgTag(img0(p),'')}</span><span class="bbt"><small>${esc(nm(p))}</small><b>${p.p?esc(money(p.p,p.u)):t('askp')}</b></span>${buyBtn(p)}`;document.body.appendChild(bar);
- const io=new IntersectionObserver(en=>{bar.classList.toggle('on',!en[0].isIntersecting&&en[0].boundingClientRect.top<0)});io.observe(main);bar._io=io}
+ const io=new IntersectionObserver(en=>{{const on=!en[0].isIntersecting&&en[0].boundingClientRect.top<0;bar.classList.toggle('on',on);document.body.classList.toggle('bbon',on)}});io.observe(main);bar._io=io}
 
 /* ---------- product reviews & notify ---------- */
 Object.assign(TX.tg,{prH:'⭐ Шарҳҳо дар бораи ин мол',prAdd:'+ Шарҳ барои ин мол',rvN:n=>n+' шарҳ',ntf:'🔔 Хабар диҳед, вақте ки омад',ntfMsg:n=>'Салом! Вақте ки «'+n+'» омад, ба ман хабар диҳед.',ntfS:'Ин мол бо фармоиш аст — пахш кунед, мо ба шумо дар WhatsApp хабар медиҳем.'});
@@ -1407,7 +1425,7 @@ const PL={f:'',c:'',q:''};
 const plRow=p=>`<div class="plr" data-id="${esc(p.id)}"><label class="tph${p.im.length?'':' no'}">${p.im.length?`<img src="${esc(p.im[0])}" alt=""><b>${p.im.length}/${MAXPH}</b>`:'<span>📷<br>+ Сурат</span>'}<input type="file" accept="image/*" multiple hidden data-pf></label>
  <div class="pln">${esc(nm(p))}<small class="pls"></small></div>
  <input type="number" inputmode="decimal" min="0" step="any" data-pk="p" value="${p.p>0?esc(p.p):''}" placeholder="Нарх">
- <select data-pk="u"><option value="c"${p.u==='c'?' selected':''}>сом.</option><option value="$"${p.u==='$'?' selected':''}>$</option></select><button class="pldel" type="button" data-px aria-label="Нест кардан">🗑</button></div>`;
+ <select data-pk="u" aria-label="Асъор"><option value="c"${p.u==='c'?' selected':''}>сом.</option><option value="$"${p.u==='$'?' selected':''}>$</option></select><button class="pldel" type="button" data-px aria-label="Нест кардан">🗑</button></div>`;
 VIEWS.prices=function(){
  if(!canEdit)return `<section class="sec w"><h2>Нархҳо</h2><p class="mute">Ин қисм танҳо барои соҳиби мағоза аст.</p></section>`;
  const R=P.filter(p=>(!PL.c||p.c===PL.c)&&(!PL.q||(p.n+' '+nm(p)).toLowerCase().includes(PL.q))&&(!PL.f||(PL.f==='np'?!(p.p>0):PL.f==='ni'?!img0(p):PL.f==='x'?p.x:p.st==='hide')));
@@ -1470,7 +1488,7 @@ function draw(){
  document.querySelectorAll('nav a').forEach(a=>{const k=a.dataset.r;a.toggleAttribute('aria-current',k===r||(k==='catalog'&&r==='item'))});
  counts();cmpBar();adm();revs();
  if(r==='checkout')bindCO();
- if(r==='item'){bindGal();const ip=idOfHash(location.hash);if(ip){markSeen(ip.id||ip);bindBuyBar(byId(ip.id||ip));bindPrev(byId(ip.id||ip))}}else{const bb=$('#bbar');if(bb)bb.remove()}
+ if(r==='item'){bindGal();const ip=idOfHash(location.hash);if(ip){markSeen(ip.id||ip);bindBuyBar(byId(ip.id||ip));bindPrev(byId(ip.id||ip))}}else{const bb=$('#bbar');if(bb)bb.remove();document.body.classList.remove('bbon')}
  bindSug();
  if(r==='setup')bindSetup();
  if(r==='prices')bindPrices();
@@ -1540,7 +1558,7 @@ function toggleMM(){const m=$('#mm');if(m.hidden){m.innerHTML=`<div class="w mmi
 function closeMM(){const m=$('#mm');if(m&&!m.hidden){m.hidden=true;$('#catB').setAttribute('aria-expanded','false')}}
 document.addEventListener('click',e=>{if(!e.target.closest('#mm')&&!e.target.closest('#catB'))closeMM()},true);
 /* ---------- language & edit ---------- */
-function applyLang(){document.documentElement.lang=L==='tg'?'tg':'ru';$('#mqtop').innerHTML='';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#q').placeholder=t('search');$('#lt').setAttribute('aria-pressed',L==='tg');$('#lr').setAttribute('aria-pressed',L==='ru');if($('#prB'))$('#prB').textContent='📋 Нархҳо';if($('#fpL')){$('#fpL').textContent=t('payAcc');$('#fpC').textContent=t('coCash')}if(canEdit)$('#edT').textContent=edit?'✓ Анҷом':'✎ Таҳрир';draw();adm();ruWalk(document.body)}
+function applyLang(){document.documentElement.lang=L==='tg'?'tg':'ru';$('#mqtop').innerHTML='';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const cb=$('#catB');if(cb)cb.setAttribute('aria-label',t('catMenu'))}$('#q').placeholder=t('search');$('#lt').setAttribute('aria-pressed',L==='tg');$('#lr').setAttribute('aria-pressed',L==='ru');if($('#prB'))$('#prB').textContent='📋 Нархҳо';if($('#fpL')){$('#fpL').textContent=t('payAcc');$('#fpC').textContent=t('coCash')}if(canEdit)$('#edT').textContent=edit?'✓ Анҷом':'✎ Таҳрир';draw();adm();ruWalk(document.body)}
 $('#lt').onclick=()=>{L='tg';try{localStorage.setItem('el_shop_lang',L)}catch(e){}applyLang()};
 $('#lr').onclick=()=>{L='ru';try{localStorage.setItem('el_shop_lang',L)}catch(e){}applyLang()};
 $('#edT').onclick=()=>setEdit(!edit);
