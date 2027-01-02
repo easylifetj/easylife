@@ -89,7 +89,7 @@ header .mmi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;
 .bn{display:none}
 .mq{overflow:hidden;background:var(--lime);color:#14200a;font-weight:600;font-size:14px;white-space:nowrap}
 .mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
-.mq:hover .mqt{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.mq:hover .mqt{animation-play-state:paused}}
 .mqt span{padding:8px 0}.mqt i{font-style:normal;padding:8px 22px;opacity:.55;font-size:9px;align-self:center}
 .mq.big{background:var(--dark);color:#fff;font-size:clamp(20px,3vw,30px);font-weight:700;margin-top:0}
 .mq.big .mqt{animation-duration:55s}.mq.big span{padding:22px 0}.mq.big i{color:var(--lime);opacity:1;font-size:14px;padding:22px 30px}
