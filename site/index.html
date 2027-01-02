@@ -257,7 +257,7 @@ html{overscroll-behavior-y:contain}
 <div><img src="logo_light.png" alt="Easy Life" width="133" height="56"><p style="margin-top:8px" data-t="tag">Осон зиндагӣ намо</p><p style="margin-top:10px">📍 <span data-t="addrS"></span><br>📞 +992 91 856 56 76<br>🕗 <span data-t="hours"></span></p></div>
 <div><h4 data-t="fCat">Каталог</h4><a href="#catalog" data-a="grp" data-v="g1" data-t="g1"></a><a href="#catalog" data-a="grp" data-v="g2" data-t="g2"></a><a href="#catalog" data-a="grp" data-v="g3" data-t="g3"></a><a href="#catalog" data-a="sale" data-t="saleH"></a></div>
 <div><h4 data-t="fHelp">Ёрӣ</h4><a href="#" data-pol="del" data-t="hDel"></a><a href="#" data-pol="pay" data-t="hPay"></a><a href="#" data-pol="war" data-t="hWar"></a><a href="#" data-pol="ret" data-t="hRet"></a></div>
-<div><h4 data-t="fInfo">Маълумот</h4><a href="#" data-pol="shop" data-t="iShop"></a><a href="#" data-go="rev" data-t="iRev"></a><a href="#" data-go="faq" data-t="faqL"></a><a href="https://www.instagram.com/easylife.tj" target="_blank" rel="noopener">Instagram</a><div class="acts" style="margin-top:10px"><a class="btn wa" href="https://wa.me/992918565676" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href="https://t.me/easylifetj" target="_blank" rel="noopener">Telegram</a></div></div>
+<div><h4 data-t="fInfo">Маълумот</h4><a href="#about" data-t="iShop"></a><a href="#" data-go="rev" data-t="iRev"></a><a href="#" data-go="faq" data-t="faqL"></a><a href="https://www.instagram.com/easylife.tj" target="_blank" rel="noopener">Instagram</a><div class="acts" style="margin-top:10px"><a class="btn wa" href="https://wa.me/992918565676" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href="https://t.me/easylifetj" target="_blank" rel="noopener">Telegram</a></div></div>
 <div class="fpays"><b id="fpL">Пардохт:</b><div class="pays"><span class="cash">💵 <span id="fpC">Нақд</span></span><img src="pay_alif.png" alt="Alif" width="78" height="36"><img src="pay_dc.png" alt="DC City Dushanbe" width="78" height="36"></div></div>
 <small style="opacity:.6;grid-column:1/-1">© 2026 Easy Life</small></div></footer>
 <div class="mod" id="mod" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
@@ -561,6 +561,23 @@ body[data-r=done] .fwa{display:none}
  .ht h1{font-size:20px;margin:4px 0 8px}.ht .hb{display:none}
  .ht .acts{margin-top:0}
 }
+
+/* about page */
+.abt{padding-top:16px}
+.abh{position:relative;border-radius:20px;overflow:hidden;min-height:340px;display:grid}
+.abh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abht{position:relative;align-self:end;padding:28px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 70%,transparent);color:#fff}
+.abht h1{font-size:clamp(26px,4vw,40px);margin:0 0 8px}.abht p{max-width:640px;margin:0 0 14px;font-size:16px;opacity:.95}
+.abht .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
+.abg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.abg h2,.abv h2{font-size:20px;margin:0 0 10px}
+.abl{list-style:none;padding:0;margin:0;display:grid;gap:9px}.abl li{display:flex;gap:9px;align-items:flex-start}.abl svg{flex:none;color:var(--act);margin-top:2px}
+.abs{font-size:20px;margin:24px 0 10px}
+.abgal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.abgal button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:var(--tile)}.abgal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.abgal button:hover img{transform:scale(1.04)}
+.abbr{display:flex;flex-wrap:wrap;gap:8px}.abbr a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--card)}
+.abv{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}.abv p{display:flex;gap:8px;align-items:center;margin:6px 0}.abv svg{flex:none;color:var(--act)}
+.abx img{width:100%;max-height:75vh;object-fit:contain;border-radius:12px;background:#000}.abxn{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px}
+.shs{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.shs img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+@media(max-width:760px){.abh{min-height:260px;border-radius:16px}.abht{padding:18px}.abht p{font-size:14px}.abg{grid-template-columns:1fr}.abgal{grid-template-columns:1fr 1fr;gap:8px}.shs{grid-template-columns:1fr 1fr}.shs img{height:130px}.shs img:first-child{grid-column:1/-1;height:180px}.abv{flex-direction:column;align-items:stretch}}
 </style>
 <script>
 (function(){const n=()=>{if(location.hash.startsWith('#/'))history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(2))};n();addEventListener('hashchange',n,true)})();
@@ -939,6 +956,7 @@ const VIEWS={
   <section class="sec w"><div class="hd"><h2>${t('catsH')}</h2><a href="#catalog" data-a="all">${t('seeAll')} →</a></div><div class="cats">${catTiles()}</div></section>
   ${sec('🔥 '+t('hitsH'),hits,'hit')}${GR.map(([g])=>{const it=V().filter(p=>grpOf(p.c)===g).sort((a,b)=>(b.h-a.h)||((b.p>0)-(a.p>0))||(!!img0(b)-!!img0(a)));return it.length?`<section class="sec w"><div class="hd"><div><h2>${t(g)}</h2><p class="mute">${t(g+'s')}</p></div><a href="#catalog" data-a="grp" data-v="${g}">${t('viewAll')} →</a></div><div class="rowx">${it.slice(0,10).map(card).join('')}</div><div class="pg"><b></b></div></section>`:''}).join('')}${sec(t('saleH'),sale,'sale')}
   ${nw.length?sec(t('newH'),nw,'new'):''}
+  ${shopStrip()}
   <section class="sec w"><div class="hd"><h2>${t('ourb')}</h2></div><div class="brg">${brandTiles()}</div></section>
   <section class="sec w" id="rev" hidden><div class="hd"><h2>${t('revh')}</h2><span class="acts" style="margin:0"><a class="btn wa" id="revW" target="_blank" rel="noopener">${t('revw')}</a><button class="btn y" id="revAdd" hidden>+ Шарҳ илова кардан</button></span></div><div class="rvg" id="rvg"></div></section>
   ${faqHtml()}
@@ -1035,12 +1053,31 @@ const SV={truck:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
 card:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
 shield:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
 badge:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>',
+pin:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
 clock:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
 const noEmo=x=>String(x).replace(/^[^\p{L}\p{N}]+/u,'');
 function dlvToday(p){if(!(p.p>0))return'';const R=L==='ru';if(p.st==='ord')return `<p class="dlt ord">${SV.clock}<span>${R?'Под заказ — срок уточним в WhatsApp':'Зери фармоиш — муҳлатро дар WhatsApp мегӯем'}</span></p>`;const h=new Date().getHours();
  return `<p class="dlt">${SV.truck}<span>${h<15?(R?'Закажите до 15:00 — <b>доставим сегодня</b>':'Фармоиш то 15:00 — <b>имрӯз мерасонем</b>'):(R?'Доставим <b>завтра</b>, бесплатно по Душанбе':'<b>Фардо</b> мерасонем, дар Душанбе ройгон')}</span></p>`}
 function trustHtml(){const R=L==='ru';const it=[[SV.badge,R?'Только оригинал':'Танҳо асл',R?'Официальные бренды':'Брендҳои расмӣ'],[SV.shield,R?'Гарантия до 36 мес.':'Кафолат то 36 моҳ',R?'Талон и сервис':'Талон ва хизматрасонӣ'],[SV.card,R?'Оплата при получении':'Пардохт ҳангоми гирифтан',R?'Наличные, Alif, DC':'Нақд, Alif, DC'],[SV.truck,R?'Доставка сегодня':'Расонидан имрӯз',R?'Бесплатно по Душанбе':'Дар Душанбе ройгон']];
  return `<section class="w trs">${it.map(([i,a,b])=>`<div><span class="tri">${i}</span><b>${a}</b><small>${b}</small></div>`).join('')}</section>`}
+
+VIEWS.about=function(){const R=L==='ru',ph=[1,2,3,4,5,6];
+ const T=R?{h:'О магазине Easy Life',lead:'Магазин бытовой техники в Душанбе: только оригинальные товары мировых брендов, официальная гарантия и бесплатная доставка.',
+  s1h:'Кто мы',s1:'Easy Life — магазин на рынке «Корвон», где собраны сотни моделей техники для дома: от утюгов и кофемашин до телевизоров и стиральных машин. Каждый товар можно посмотреть вживую, проверить и купить с гарантией.',
+  s2h:'Почему нам доверяют',li:['Только оригинал — товары от официальных поставщиков, в заводской упаковке','Гарантия до 36 месяцев с гарантийным талоном и серийным номером','Оплата при получении: наличные, Alif или DC — без предоплаты','Доставка по Душанбе бесплатно, в регионы — на такси','Проверка товара при курьере: упаковка, комплектация, работа'],
+  s3h:'Бренды в нашем магазине',gal:'Фото магазина',vh:'Приходите к нам',addr:'Душанбе, рынок «Корвон», подвал, вход № 3, ряд 6, магазины 12А и 12Б',hr:'Ежедневно 8:00 – 18:00',map:'📍 Открыть на карте',cat:'Смотреть каталог'}:
+ {h:'Дар бораи Easy Life',lead:'Мағозаи техникаи маишӣ дар Душанбе: танҳо моли асли брендҳои ҷаҳонӣ, кафолати расмӣ ва расонидани ройгон.',
+  s1h:'Мо кистем',s1:'Easy Life — мағоза дар бозори «Корвон», ки дар он садҳо модели техникаи хонагӣ ҷамъ шудааст: аз дарзмол ва қаҳвамошин то телевизор ва мошини ҷомашӯӣ. Ҳар молро мумкин аст бо чашми худ дид, санҷид ва бо кафолат харид.',
+  s2h:'Чаро ба мо бовар мекунанд',li:['Танҳо асл — мол аз таъминкунандагони расмӣ, дар бастаи заводӣ','Кафолат то 36 моҳ бо талони кафолатӣ ва рақами силсилавӣ','Пардохт ҳангоми гирифтан: нақд, Alif ё DC — бе пешпардохт','Дар Душанбе расонидан ройгон, ба вилоятҳо — бо такси','Санҷиши мол дар назди курер: баста, маҷмӯъ ва кор'],
+  s3h:'Брендҳо дар мағозаи мо',gal:'Суратҳои мағоза',vh:'Ба назди мо биёед',addr:'Душанбе, бозори «Корвон», таҳхона, даромадгоҳи 3, қатори 6, мағозаҳои 12А ва 12Б',hr:'Ҳар рӯз 8:00 – 18:00',map:'📍 Дар харита кушодан',cat:'Каталогро дидан'};
+ const br=['DeLonghi','Philips','Braun','Tefal','Bosch','Dyson','Samsung','LG','Moulinex','Panasonic','Dreame','Eurolux','Arshia','Duvel'];
+ return `<section class="abt w"><div class="abh"><img src="about/shop1.jpg" alt="${esc(T.h)}" decoding="async"><div class="abht"><h1 tabindex="-1">${T.h}</h1><p>${T.lead}</p><div class="acts"><a class="btn" href="#catalog" data-a="all">${T.cat}</a><a class="btn ghost" href="${waLink(t('hello'))}" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
+ <div class="abg"><div class="box"><h2>${T.s1h}</h2><p>${T.s1}</p></div><div class="box"><h2>${T.s2h}</h2><ul class="abl">${T.li.map(x=>`<li>${SV.shield}<span>${x}</span></li>`).join('')}</ul></div></div>
+ <h2 class="abs">${T.gal}</h2><div class="abgal">${ph.map(i=>`<button type="button" data-ph="${i}" aria-label="${T.gal} ${i}"><img src="about/shop${i}s.jpg" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
+ <h2 class="abs">${T.s3h}</h2><div class="abbr">${br.map(b=>`<a href="#catalog" data-a="brand" data-v="${b}">${b}</a>`).join('')}</div>
+ <div class="box abv"><div><h2>${T.vh}</h2><p>${SV.pin}<span>${T.addr}</span></p><p>${SV.clock}<span>${T.hr}</span></p><p>📞 <a href="tel:+992918565676">+992 91 856 56 76</a> · <a href="https://www.instagram.com/easylife.tj" target="_blank" rel="noopener">@easylife.tj</a></p></div><a class="btn lime" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Рынок Корвон Душанбе')}" target="_blank" rel="noopener">${T.map}</a></div></section>`};
+function bindAbout(){document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{let i=+b.dataset.ph;const show=()=>{showMod(`<div class="abx"><img src="about/shop${i}.jpg" alt=""><div class="abxn"><button type="button" class="btn ghost" id="abP">‹</button><span>${i} / 6</span><button type="button" class="btn ghost" id="abN">›</button></div></div>`);$('#abP').onclick=()=>{i=i>1?i-1:6;show()};$('#abN').onclick=()=>{i=i<6?i+1:1;show()}};show()})}
+function shopStrip(){const R=L==='ru';return `<section class="sec w"><div class="hd"><h2>${R?'Наш магазин':'Мағозаи мо'}</h2><a href="#about">${R?'Подробнее':'Муфассал'} →</a></div><a class="shs" href="#about">${[1,3,5].map(i=>`<img src="about/shop${i}s.jpg" alt="" loading="lazy" decoding="async">`).join('')}</a></section>`}
 function heroHtml(){const S=heroSlides();const own=HERO.img&&okUrl(HERO.img);
  const slides=(own?[`<div class="sl sl-own"><img src="${esc(HERO.img)}" alt="Easy Life"></div>`]:[]).concat(S.map(({p,lab})=>`<div class="sl"><a class="slp" href="#${hashOf(p.id)}">${imgTag(img0(p),nm(p))}${disc(p)>0?`<span class="sld">−${disc(p)}%</span>`:''}</a><div class="slt"><span class="slb">${esc(lab)}</span><a class="sln" href="#${hashOf(p.id)}">${esc(nm(p))}</a><div class="slpr">${priceHtml(p)}</div>${dealOf(p.id)?cdHtml(dealOf(p.id).until):''}<div class="slac">${buyBtn(p)}<a class="btn ghost" href="#${hashOf(p.id)}">${t('slGo')}</a></div></div></div>`));
  const n=slides.length;
@@ -1419,14 +1456,14 @@ function bindPrices(){
 }
 
 /* ---------- router ---------- */
-function route(){const h=location.hash.slice(1);if(/^p-/.test(h))return 'item';if(['catalog','fav','cart','checkout','setup','prices','done','crm'].includes(h))return h;if(h==='shop')return 'catalog';return 'home'}
+function route(){const h=location.hash.slice(1);if(/^p-/.test(h))return 'item';if(['catalog','fav','cart','checkout','setup','prices','done','crm','about'].includes(h))return h;if(h==='shop')return 'catalog';return 'home'}
 let lastRoute='';
 function draw(){
  if(!P.length)return;
  const r=route(),m=$('#m');let p=null;
  if(r==='item'){const id=idOfHash(location.hash);p=id&&byId(id);}
  const ch=$('#chc')?.scrollLeft||0,y=scrollY;
- m.innerHTML=r==='item'?(p?VIEWS.item(p):empty(t('none'),'')):VIEWS[r]();
+ m.innerHTML=r==='item'?(p?VIEWS.item(p):empty(t('none'),'')):VIEWS[r]();if(r==='about')bindAbout();
  if($('#chc'))$('#chc').scrollLeft=ch;
  if(r===lastRoute)scrollTo(0,y);
  lastRoute=r;
