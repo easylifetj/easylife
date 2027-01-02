@@ -604,6 +604,29 @@ body.bbon .fwa{opacity:0;pointer-events:none}.fwa{transition:opacity .2s}
  .csec .cats a{flex:0 0 clamp(92px,27vw,118px);scroll-snap-align:start;font-size:12px}
  .csec .cats .ct{border-radius:16px;padding:8%}
 }
+
+/* catalog: one sticky control block */
+.csc{padding-top:18px}
+.chd{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}.chd h1{margin:0;font-size:clamp(22px,3vw,34px)}
+.cnum{font-size:14px;font-weight:600;color:var(--mute);background:var(--tile);border-radius:99px;padding:2px 10px}
+.ctb.cstk{display:block;padding:8px 0 8px;margin:4px 0 6px}
+.cstk #chc{margin:0 0 8px}
+.ctr{display:flex;gap:8px;align-items:center;min-width:0}
+.ctr .flbtn{flex:none}
+.ctr select{flex:none!important;width:auto;max-width:190px}
+.ctr .qch{flex:1;min-width:0;margin:0!important;padding:0!important;gap:8px;display:flex}
+.ctr .qch .chip{min-height:40px}
+.ctr .vmt{flex:none}
+.csc .ccount{display:none}.csc .ccount:has(.qclr){display:block}
+@media(max-width:760px){
+ .csc{padding-top:10px}.chd h1{font-size:22px}
+ .cstk #chc{margin:0 -16px 6px;padding:0 16px 2px}
+ .ctr{margin-inline:-16px;padding-inline:16px;overflow-x:auto;scrollbar-width:none}.ctr::-webkit-scrollbar{display:none}
+ .ctr .qch{overflow:visible;flex:none}
+ .ctr select{max-width:150px}
+ .ctr .qch .chip,.ctr .flbtn,.ctr select{min-height:36px}
+ .ctr .vmt{display:none}
+}
 </style>
 <script>
 (function(){const n=()=>{if(location.hash.startsWith('#/'))history.replaceState(null,'',location.pathname+location.search+'#'+location.hash.slice(2))};n();addEventListener('hashchange',n,true)})();
@@ -991,10 +1014,9 @@ const VIEWS={
   const bs=BR.filter(b=>pool.some(p=>brandOf(p.n)===b));
   const R=list();
   const bchips=[['',t('allb')]].concat(FAV.length?[['#fav','♥ '+t('favs')]]:[],pool.some(p=>p.h)?[['#hit','🔥 '+t('hit')]]:[],pool.some(p=>disc(p)>0)?[['#sale',t('sale')]]:[],pool.some(p=>p.b==='new')?[['#new',t('nw')]]:[],bs.map(b=>[b,b]));
-  return `<section class="sec w"><h1 tabindex="-1">${cat?esc(cn(cat)):GRP?t(GRP):t('catalog')}</h1>
-  <div class="chips one" id="chc">${[['',t('all'),VV.length]].concat(cs.map(c=>[c,cn(c),VV.filter(p=>p.c===c).length])).map(([v,l,n])=>`<button class="chip" data-a="cat" data-v="${esc(v)}" aria-pressed="${cat===v}">${esc(l)} <small>${n}</small></button>`).join('')}</div>
-  <div class="chips one qch">${dealP()?`<button class="chip deal" data-a="brand" data-v="${brand==='#deal'?'':'#deal'}" aria-pressed="${brand==='#deal'}">${t('qDeal')} <small>${dealsOn().length}</small></button>`:''}${[['#sale',t('qSale'),pool.some(p=>disc(p)>0)],['#new',t('qNew'),pool.some(p=>p.b==='new')],['#hit',t('qHit'),pool.some(p=>p.h)],['#fav',t('qFav'),FAV.length>0]].filter(x=>x[2]).map(([v,l])=>`<button class="chip" data-a="brand" data-v="${brand===v?'':v}" aria-pressed="${brand===v}">${l}</button>`).join('')}${brand&&!brand.startsWith('#')?`<button class="chip" data-a="brand" data-v="" aria-pressed="true">${esc(brand)} ✕</button>`:''}</div>
-  <div class="ctb"><button class="flbtn" id="fltB" type="button">⚙ ${t('flt')}${flN()?`<b>${flN()}</b>`:''}</button><select id="sort" aria-label="${t('sort')}">${[['',t('so0')],['lo',t('so1')],['hi',t('so2')],['new',t('so3')]].map(([v,l])=>`<option value="${v}"${SORT===v?' selected':''}>${l}</option>`).join('')}</select><div class="vmt"><button type="button" data-vm="grid" aria-pressed="${VMODE!=='list'}" aria-label="${t('vGrid')}">▦</button><button type="button" data-vm="list" aria-pressed="${VMODE==='list'}" aria-label="${t('vList')}">☰</button></div></div>
+  return `<section class="sec w csc"><div class="chd"><h1 tabindex="-1">${cat?esc(cn(cat)):GRP?t(GRP):t('catalog')}</h1><span class="cnum">${R.length}</span></div>
+  <div class="ctb cstk"><div class="chips one" id="chc">${[['',t('all'),VV.length]].concat(cs.map(c=>[c,cn(c),VV.filter(p=>p.c===c).length])).map(([v,l,n])=>`<button class="chip" data-a="cat" data-v="${esc(v)}" aria-pressed="${cat===v}">${esc(l)} <small>${n}</small></button>`).join('')}</div>
+  <div class="ctr"><button class="flbtn" id="fltB" type="button">⚙ ${t('flt')}${flN()?`<b>${flN()}</b>`:''}</button><select id="sort" aria-label="${t('sort')}">${[['',t('so0')],['lo',t('so1')],['hi',t('so2')],['new',t('so3')]].map(([v,l])=>`<option value="${v}"${SORT===v?' selected':''}>${l}</option>`).join('')}</select><div class="chips one qch">${dealP()?`<button class="chip deal" data-a="brand" data-v="${brand==='#deal'?'':'#deal'}" aria-pressed="${brand==='#deal'}">${t('qDeal')} <small>${dealsOn().length}</small></button>`:''}${[['#sale',t('qSale'),pool.some(p=>disc(p)>0)],['#new',t('qNew'),pool.some(p=>p.b==='new')],['#hit',t('qHit'),pool.some(p=>p.h)],['#fav',t('qFav'),FAV.length>0]].filter(x=>x[2]).map(([v,l])=>`<button class="chip" data-a="brand" data-v="${brand===v?'':v}" aria-pressed="${brand===v}">${l}</button>`).join('')}${brand&&!brand.startsWith('#')?`<button class="chip" data-a="brand" data-v="" aria-pressed="true">${esc(brand)} ✕</button>`:''}</div><div class="vmt"><button type="button" data-vm="grid" aria-pressed="${VMODE!=='list'}" aria-label="${t('vGrid')}">▦</button><button type="button" data-vm="list" aria-pressed="${VMODE==='list'}" aria-label="${t('vList')}">☰</button></div></div></div>
   ${flPills()}<div class="ccount">${t('found')(R.length)}${($('#q').value||'').trim()?` <button type="button" class="qclr" data-a="qclr" aria-label="${L==='ru'?'Сбросить поиск':'Тоза кардани ҷустуҷӯ'}">🔍 «${esc($('#q').value.trim())}» <b>✕</b></button>`:''}</div>
   <div id="adm"></div>
   ${R.length?(VMODE==='list'?grid(R.slice(0,shown)).replace('<div class="grid">','<div class="grid list">'):grid(R.slice(0,shown))):`<div class="void"><h2>${t('none')}</h2><button class="btn" data-a="all">${t('reset')}</button></div>`}
