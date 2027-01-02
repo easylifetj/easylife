@@ -263,6 +263,7 @@ def gen_seo(prods, cfg):
     os.makedirs(pdir, exist_ok=True)
     urls = [PUB]
     crm = []
+    feed = []
     for p in prods:
         if p.get('st') == 'hide' or not p.get('n'):
             continue
@@ -294,6 +295,16 @@ def gen_seo(prods, cfg):
               'description': first, 'sku': p['id'], 'offers': offer}
         if imgabs:
             ld['image'] = [imgabs]
+        if (p.get('p') or 0) > 0 and img:
+            try:
+                rate = float((cfg or {}).get('rate') or 0)
+            except Exception:
+                rate = 0
+            pr = float(p['p']) * (rate if p.get('u') == '$' and rate else 1)
+            if p.get('u') != '$' or rate:
+                feed.append({'id': p['id'], 't': p['n'], 'd': (first or p['n'])[:4900], 'l': url, 'i': imgabs,
+                             'p': '%.2f TJS' % pr, 'a': 'preorder' if (p.get('st') == 'ord' or p.get('q') == 0) else 'in_stock',
+                             'b': brand[0] if brand else '', 'c': p.get('c', '')})
         html = PAGE.format(
             title=h(p['n'] + ' — ' + price + ' | Easy Life Душанбе'),
             desc=h(desc), url=url, ogt=h(p['n'] + ' — ' + price),
@@ -312,6 +323,14 @@ def gen_seo(prods, cfg):
             crm.append({'id': p['id'], 'n': p['n'], 'p': p['p'], 'o': p.get('o') or 0,
                         'u': p.get('u'), 'st': p.get('st'), 'q': p.get('q'), 'w': p.get('w') or 0, 'url': url,
                         'im': [PUB + u for u in (p.get('im') or []) if u.startswith('img/')][:10]})
+    BR = ['Braun','Philips','Tefal','DeLonghi','Dyson','Bosch','Samsung','LG','Dreame','Moulinex','Panasonic','Eurolux','DUVEL','Rowenta','Kenwood','Xiaomi','Sanford','AOTE','NOVA','Arshia','Bergamo']
+    with open(os.path.join(SITE, 'feed.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n<title>Easy Life — бытовая техника в Душанбе</title>\n<link>%s</link>\n<description>Оригинальная бытовая техника, гарантия до 36 мес., доставка по Душанбе</description>\n' % h(PUB))
+        for it in feed:
+            b = next((x for x in BR if x.lower() in it['t'].lower()), '')
+            f.write('<item><g:id>%s</g:id><title>%s</title><description>%s</description><link>%s</link><g:image_link>%s</g:image_link><g:price>%s</g:price><g:availability>%s</g:availability><g:condition>new</g:condition>%s<g:identifier_exists>no</g:identifier_exists><g:product_type>%s</g:product_type><g:shipping><g:country>TJ</g:country><g:service>Доставка по Душанбе</g:service><g:price>0.00 TJS</g:price></g:shipping></item>\n' % (
+                h(it['id']), h(it['t'][:150]), h(it['d']), h(it['l']), h(it['i']), it['p'], it['a'], ('<g:brand>%s</g:brand>' % h(b)) if b else '', h(it['c'])))
+        f.write('</channel></rss>\n')
     with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
